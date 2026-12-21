@@ -19,7 +19,7 @@ and the order in which it is removed
 **Decision.** The controller's role, `<cluster>-karpenter`, is a Crossplane
 `Role` under `/socle/<cluster>/` with the foundations' boundary, bound by Pod
 Identity to `karpenter/karpenter`. Its inline policy is AWS's own controller
-policy for Karpenter 1.15.0, statement for statement, minus
+policy for Karpenter 1.15.5, statement for statement, minus
 `iam:CreateInstanceProfile`, `TagInstanceProfile`, `AddRoleToInstanceProfile`,
 `RemoveRoleFromInstanceProfile`, `DeleteInstanceProfile` and the zonal-shift
 read; `iam:PassRole` names the bootstrap nodes' role only.
@@ -38,7 +38,7 @@ and a NodePool's.
 `eks:DescribeCluster` stays: AL2023's nodeadm needs the service range, which
 only it gives Karpenter. Zonal shift stays off.
 
-**Sources.** [Karpenter 1.15.0 getting started, CloudFormation](https://github.com/aws/karpenter-provider-aws/blob/v1.15.0/website/content/en/preview/getting-started/getting-started-with-karpenter/cloudformation.yaml) · `pkg/providers/instanceprofile` and `pkg/controllers/nodeclass` at v1.15.0 · #53.
+**Sources.** [Karpenter 1.15.5 getting started, CloudFormation](https://github.com/aws/karpenter-provider-aws/blob/v1.15.5/website/content/en/preview/getting-started/getting-started-with-karpenter/cloudformation.yaml) · `pkg/providers/instanceprofile` and `pkg/controllers/nodeclass` at v1.15.5 · #53.
 
 ## KARPENTER-02: The nodes are the bootstrap nodes' peers
 

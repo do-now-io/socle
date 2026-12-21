@@ -1,4 +1,4 @@
-# From https://raw.githubusercontent.com/kedacore/keda/v2.21.0/config/grafana/keda-dashboard.json, as it is: written by .github/scripts/upstream-monitoring.sh,
+# From https://raw.githubusercontent.com/kedacore/keda/v2.21.2/config/grafana/keda-dashboard.json, as it is: written by .github/scripts/upstream-monitoring.sh,
 # checked against the source in CI. Do not edit; bump the source.
 apiVersion: v1
 kind: ConfigMap

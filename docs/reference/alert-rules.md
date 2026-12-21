@@ -12,7 +12,8 @@ VictoriaMetrics' for the stack itself, downloaded by the chart's sync job at
 the tags the socle pins; a few are the socle's, for what upstream does not
 cover. Measured on k3s, 2026-10-12: 211 rules loaded and healthy, 158 of them
 alerting, with logs on; 209 since the chart 0.96.0, which drops the two
-`kube-prometheus-general.rules`.
+`kube-prometheus-general.rules`; 0.100.2 adds `TooManySnapshots` and
+`TooManyMissedScrapes`.
 
 **Severity** is upstream's. `info` goes to the socle's `null` receiver, and a
 `critical` alert holds back the `warning` of the same name and namespace.
@@ -49,14 +50,14 @@ fire for each.
 
 ## From VictoriaMetrics
 
-VictoriaMetrics v1.154.0, the operator v0.75.0, VictoriaLogs v1.53.0 and
-VictoriaTraces v0.10.0, for the stack itself.
+VictoriaMetrics v1.158.0, the operator v0.76.0, VictoriaLogs v1.56.0 and
+VictoriaTraces v0.13.0, for the stack itself.
 
 | Group | Alerts | Watches |
 | --- | --- | --- |
 | `vmsingle` | 11 | disk running out, churn, slow inserts, the series guard |
-| `vm-health` | 12 | restarts, errors, too many logs, memory |
-| `vmagent` | 15 | remote-write failures, dropped samples; `TooManyScrapeErrors` off |
+| `vm-health` | 13 | restarts, errors, too many logs, memory |
+| `vmagent` | 16 | remote-write failures, dropped samples; `TooManyScrapeErrors` off |
 | `vmalert` | 12 | rules failing to evaluate or to reload, notifications failing |
 | `vmoperator` | 3 | the operator's reconcile errors |
 | VictoriaLogs' groups | | with `logs` on: VictoriaLogs' health and ingestion |

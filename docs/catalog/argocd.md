@@ -47,7 +47,7 @@ kube = {
     gateway       = "private" # the route's shared Gateway: "private", "public" or ""
     ha            = false     # true: redis-ha and two replicas (needs 3 nodes)
 
-    # Any value of the argo-cd chart 10.10.5; yours win over the socle's.
+    # Any value of the argo-cd chart 10.20.12; yours win over the socle's.
     values = {
       configs = {
         cm   = { "timeout.reconciliation" = "300s" }
@@ -78,13 +78,25 @@ kube = {
   repository Secret, with no step by hand. Not through the chart's
   `extraObjects`: on a fresh install the `Application` CRD does not exist
   yet, and the release fails.
+- **`ServerSideApply=true` compares through the API server.** ArgoCD
+  computes such an `Application`'s diff with a server-side dry run, so an
+  admission policy that refuses a resource shows in the diff, not only at
+  sync. The annotation
+  `argocd.argoproj.io/compare-options: ServerSideDiff=false` brings the
+  local diff back.
+- **A chart whose values schema has a `$ref` to a URL or a file does not
+  render**: ArgoCD's Helm refuses it. Until the chart is fixed, set
+  `spec.source.helm.skipSchemaValidation: true` on its `Application`.
+- **The repo server has no Kubernetes token.** A config management plugin
+  that calls the API needs `repoServer.automountServiceAccountToken: true`
+  in `values`.
 - **Upgrades**: the chart moves with `socle_version`. A chart major may
   rename keys you set in `values`.
 
 <details>
 <summary>Under the hood</summary>
 
-**Installed**: chart `argo-cd` 10.10.5 (ArgoCD v3.5.5) from
+**Installed**: chart `argo-cd` 10.20.12 (ArgoCD v3.6.7, set ahead of the chart's v3.6.6 for two critical fixes) from
 `oci://ghcr.io/argoproj/argo-helm/argo-cd`, in the `argocd` namespace. With a
 `domain`, a `gateway` and the shared Gateways, a child `ResourceSet/argocd-route`
 holds `HTTPRoute/argocd-server`, which waits for its Gateway to be `Accepted`.

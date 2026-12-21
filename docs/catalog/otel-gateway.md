@@ -43,7 +43,7 @@ kube = {
   otel_gateway = {
     enabled = true # on by default; off removes the release and its rules
 
-    # Any value of the opentelemetry-collector chart 0.176.0; yours win over the socle's.
+    # Any value of the opentelemetry-collector chart 0.185.0; yours win over the socle's.
     values = {
       resources = { limits = { memory = "2Gi" } }
     }
@@ -59,6 +59,10 @@ kube = {
 
 - **Send your OTLP to `otel-gateway.otel-gateway.svc:4317`** (gRPC) or
   `:4318` (HTTP). It adds the sender's workload, namespace and labels.
+- **It adds the sender's container too**, when the pod has one container or
+  the application names its own: `container.image.tags`, a list stored as
+  text (`["1.2.3"]`), and `container.id`, so a metric starts a new series
+  each time its container restarts.
 - **Prometheus endpoints are not its job**: annotate your pods
   `prometheus.io/scrape: "true"` and monitoring's vmagent scrapes them.
 - **Lists in `values` are replaced, not merged**: to add an exporter, write
@@ -75,7 +79,7 @@ kube = {
 <details>
 <summary>Under the hood</summary>
 
-**Installed**: chart `opentelemetry-collector` 0.176.0 (collector 0.162.0)
+**Installed**: chart `opentelemetry-collector` 0.185.0 (collector 0.167.0)
 from `oci://ghcr.io/open-telemetry/opentelemetry-helm-charts`, in
 `deployment` mode, in the `otel-gateway` namespace, with a `ClusterIP`
 Service, and a `VMRule` applied by a Flux `Kustomization` once monitoring

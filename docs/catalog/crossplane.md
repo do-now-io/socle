@@ -48,7 +48,7 @@ kube = {
   crossplane = {
     enabled = false # off by default; true installs the tooling
 
-    # Any value of the crossplane chart 2.4.2; yours win over the socle's.
+    # Any value of the crossplane chart 2.5.0; yours win over the socle's.
     values = {
       metrics = { enabled = true } # scrape annotations, read by otel_gateway
     }
@@ -98,13 +98,13 @@ kube = {
 <details>
 <summary>Under the hood</summary>
 
-**Installed**: chart `crossplane` 2.4.2 from `https://charts.crossplane.io/stable`,
+**Installed**: chart `crossplane` 2.5.0 from `https://charts.crossplane.io/stable`,
 in `crossplane-system`. On aws, the providers `provider-family-aws`,
 `provider-aws-iam`, `provider-aws-eks`, `provider-aws-s3`, `provider-aws-sqs`
-and `provider-aws-cloudwatchevents` (v2.9.0), then
+and `provider-aws-cloudwatchevents` (v2.10.0), then
 `ClusterProviderConfig/default` on EKS Pod Identity, once they are `Healthy`.
 On gcp, `provider-family-gcp`, `provider-gcp-cloudplatform` and
-`provider-gcp-storage` (v3.1.0), then `ClusterProviderConfig/default` on
+`provider-gcp-storage` (v3.2.0), then `ClusterProviderConfig/default` on
 `InjectedIdentity` for the cluster's project, once they are `Healthy`.
 
 **What the socle sets**: requests with no limits, disk included on every

@@ -136,7 +136,7 @@ spec:
             mediaType: application/vnd.cncf.helm.chart.content.v1.tar+gzip
             operation: copy
           ref:
-            tag: 1.3.2  # appVersion v1.3.1
+            tag: 1.5.3  # appVersion v1.5.1
         ---
         # The socle's defaults. Everything the client may override through values,
         # except the registry list: theirs, or the cloud step's entry then theirs.
@@ -178,7 +178,8 @@ spec:
             # (--metrics-secure). metrics.enabled declares the port the
             # annotation names; it also adds a Service and a NetworkPolicy
             # letting only that port in, which closes nothing the socle uses
-            # (the webhook port serves only with ingress.enabled).
+            # (the webhook port, which it opens too with ingress.enabled or
+            # service.enabled, is off).
             extraArgs:
               - --metrics-secure=false
             containerPorts:
@@ -194,7 +195,7 @@ spec:
             # 2m CPU, 25Mi; the memory request leaves twice that. Disk, chosen:
             # the git write-back makes a depth-1 clone of the client's
             # repository in the /tmp emptyDir for each update and removes it
-            # after (pkg/argocd/git.go, v1.3.0), up to ten at once
+            # after (pkg/argocd/git.go, v1.5.1), up to ten at once
             # (--max-concurrent-apps), so 256Mi rather than the 64Mi of a
             # container that writes only its logs. Autopilot turns the request
             # into a limit: a client with larger repositories raises it in

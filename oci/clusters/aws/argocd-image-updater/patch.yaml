@@ -169,8 +169,8 @@
                       type: RuntimeDefault
                   containers:
                     - name: sts
-                      # 2.38.1
-                      image: public.ecr.aws/aws-cli/aws-cli@sha256:733d5be1015825e4038c6016f3fa9954868ddee1f611b73be795a9cc2e706bfd
+                      # 2.44.5
+                      image: public.ecr.aws/aws-cli/aws-cli@sha256:ac9e777bb646806860458cb4f10d89301e3208f3c0e8d44dc20fc47af12d0835
                       args: ["sts", "get-caller-identity"]
                       # The one way round the injection: a Secret argocd-image-updater-aws
                       # the client creates, with static keys and, for an

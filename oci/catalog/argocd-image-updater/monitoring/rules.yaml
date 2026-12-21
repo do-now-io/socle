@@ -1,7 +1,7 @@
 # argocd-image-updater's own alert rules: what awesome-prometheus-alerts
 # does not cover for it (it has no Argo CD Image Updater section), on the
 # metrics it exposes — names read on a live cluster or in its source at the
-# pinned version. Names from pkg/metrics/metrics.go at v1.3.0.
+# pinned version. Names from pkg/metrics/metrics.go at v1.5.1.
 # Checked in CI with vmalert -dryRun (.github/scripts/check-rules.sh).
 apiVersion: operator.victoriametrics.com/v1beta1
 kind: VMRule

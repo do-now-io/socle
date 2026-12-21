@@ -91,7 +91,7 @@ kube = {
     enabled  = false # off by default
     services = []    # aws: "sqs", "cloudwatch", "kinesis", "dynamodb"; gcp: "pubsub"; [] = no role
 
-    # Any value of the keda chart 2.21.0; yours win over the socle's.
+    # Any value of the keda chart 2.21.2; yours win over the socle's.
     values = {
       logging = {
         operator = { level = "debug", format = "json" }
@@ -144,7 +144,7 @@ kube = {
 <details>
 <summary>Under the hood</summary>
 
-**Installed**: chart `keda` 2.21.0 from `https://kedacore.github.io/charts`, in
+**Installed**: chart `keda` 2.21.2 from `https://kedacore.github.io/charts`, in
 `keda` (Pod Security `restricted`): the operator, the metrics server and the
 admission webhooks, the `v1beta1.external.metrics.k8s.io` APIService and six
 CRDs. On aws with `services`, `Role/keda-operator` and

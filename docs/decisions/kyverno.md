@@ -86,3 +86,23 @@ both. A namespace a later GKE version adds is judged until it joins the list.
 The client who sets his own selector on GCP keeps GKE's names in it.
 
 **Sources.** Measured on GKE Autopilot 1.35, sandbox-2bace, 2026-10-07 · [Autopilot security capabilities](https://cloud.google.com/kubernetes-engine/docs/concepts/autopilot-security).
+
+## KYVERNO-05: No generation-label webhook
+
+**accepted** · 2026-12-21 · [`oci/catalog/kyverno/resourceset.yaml`](../../oci/catalog/kyverno/resourceset.yaml)
+
+**Context.** Kyverno 1.20 registers `protect-generation-labels.kyverno.svc` by
+default: every kind (`*/*`) in every namespace, `failurePolicy: Fail`, limited
+to objects labelled `generate.kyverno.io/policy-name`. The `namespaceSelector`
+of KYVERNO-01 does not apply to it. GKE Autopilot documents that it rejects a
+webhook covering nodes, a wildcard included, and this one sits in the same
+configuration as the policies' webhooks: refused, no Audit policy sees a request.
+
+**Decision.** `features.protectGenerationLabels.enabled: false`, on every cloud.
+
+**Consequences.** KYVERNO-01 holds, Kyverno down included. The labels
+Kyverno puts on what a `GeneratingPolicy` generates can be changed by whoever
+may write the object. The socle ships no such policy; a client who writes some
+turns the webhook on in `values`, not on Autopilot.
+
+**Sources.** Kyverno v1.20.0, `pkg/controllers/webhook/generation_protection.go` · [Autopilot security capabilities](https://cloud.google.com/kubernetes-engine/docs/concepts/autopilot-security), read 2026-12-21; the refusal itself is not measured.

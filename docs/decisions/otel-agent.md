@@ -139,7 +139,7 @@ after the pod's creation); #91.
 
 **Decision.** On gcp the module's cloud step turns the chart's
 `logsCollection` preset off and writes what it would have: one read-only
-`hostPath` on `/var/log/pods` and the `file_log` receiver as chart 0.173.1
+`hostPath` on `/var/log/pods` and the `file_log` receiver as chart 0.185.0
 renders it, listed in the logs pipeline. It also creates
 `PriorityClass/socle-node-agent` (value 1000000,
 `PreemptLowerPriority`, `globalDefault: false`) before the workload step,
@@ -161,7 +161,7 @@ the class then stays unused. The class goes with the module.
 
 **Sources.** [Autopilot security
 measures](https://docs.cloud.google.com/kubernetes-engine/docs/concepts/autopilot-security);
-the opentelemetry-collector chart 0.173.1's `logsCollection` preset;
+the opentelemetry-collector chart 0.185.0's `logsCollection` preset;
 [cluster autoscaler, pod eviction
 order](https://docs.cloud.google.com/kubernetes-engine/docs/concepts/cluster-autoscaler);
 `otel-agent-health-gke`, sandbox, PR #84 (the test's `to_number(priority)` and its

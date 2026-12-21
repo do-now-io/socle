@@ -48,7 +48,7 @@ kube = {
     enabled  = false         # off by default
     prefixes = ["acme-prod"] # default: the cluster's name; [] = no access, no store
 
-    # Any value of the external-secrets chart 2.13.0; yours win over the socle's.
+    # Any value of the external-secrets chart 3.0.0; yours win over the socle's.
     values = {
       concurrent = 2
       log        = { level = "debug" }
@@ -74,6 +74,12 @@ kube = {
   prefixes.** Keep one prefix per cluster, the default, and other teams'
   secrets out of it; for per-team isolation, set `prefixes = []` and give
   each team a `SecretStore` on its own credentials.
+- **Stores and generators are the platform's to write**: Kubernetes' `edit`
+  and `admin` roles write `ExternalSecret`s and nothing else of ESO's. A
+  `SecretStore`, a `ClusterSecretStore` or a generator takes `cluster-admin`,
+  or a binding to the `external-secrets-platform-admin` ClusterRole. Never
+  bind an application team to it: a store with no `auth` reads as the
+  operator itself.
 - **Read-only, by name.** No listing (`dataFrom.find` fails), no writing
   (`PushSecret` is off), no `kms:Decrypt`: a customer-managed key's policy
   must name the role. On gcp, no `metadataPolicy: Fetch` and no
@@ -86,11 +92,12 @@ kube = {
   alone: you write the stores, with credentials in a Secret.
 - **Upgrades**: the chart moves with `socle_version`. The CRDs are kept when
   the module is off, so your `ExternalSecret`s and their `Secret`s survive.
+  They serve `external-secrets.io/v1` only: a `v1beta1` manifest is refused.
 
 <details>
 <summary>Under the hood</summary>
 
-**Installed**: chart `external-secrets` 2.13.0 (ESO v2.13.0) from
+**Installed**: chart `external-secrets` 3.0.0 (ESO v3.0.0) from
 `oci://ghcr.io/external-secrets/charts/external-secrets`, in `external-secrets`
 (Pod Security `restricted`). On aws with crossplane on and a prefix,
 `Role/external-secrets`, `PodIdentityAssociation/external-secrets` and
@@ -107,6 +114,19 @@ name. The default prefix, the cluster's name, is used as it stands.
 small requests (cpu, memory and ephemeral storage, which GKE Autopilot needs)
 with memory limits, and, while [monitoring](monitoring.md)
 is on, the metrics Services it scrapes. Your `values` are merged over these.
+
+**What chart 3 changed** from 2.x:
+
+- `v1beta1` left the CRDs. Nothing to migrate: the socle's first chart,
+  2.11.0, already stored `v1`. `crds.unsafeServeV1Beta1` in your `values`
+  fails the release.
+- `edit` and `admin` lost their write access to stores and generators.
+- ESO no longer puts a finalizer on the namespaces a `ClusterExternalSecret`
+  selects, and removes the ones it had put.
+- The webhook's pod serves 10 s more once told to stop, so that no admission
+  request fails during a rollout; the chart needs Kubernetes 1.30 for it.
+- TLS 1.0 and 1.1 are refused in `tls.minVersion`; the socle sets none, which
+  is 1.2 or later.
 
 **Cloud access**: on aws, the role `<cluster>-external-secrets` may only
 `GetSecretValue` and `DescribeSecret` on `secret:<prefix>/*` in the cluster's

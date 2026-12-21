@@ -26,9 +26,9 @@
 #
 # Fixed by decision, not exposed through a named attribute (values can still
 # override any of it):
-# - the chart, from the project's own Helm repository. It is not published as
-#   an OCI artifact (registry.k8s.io serves the image only — measured, 404 on
-#   every chart tag), so this is an HTTPS HelmRepository, pinned exactly.
+# - the chart, from the project's own HTTPS Helm repository, pinned exactly.
+#   registry.k8s.io serves it as an OCI artifact too, but only from 1.24.0
+#   (measured: 1.23.0 is not found there).
 # - registry txt with a prefix: on every cloud but AWS an Ingress hostname
 #   becomes a CNAME, and a TXT record cannot share a CNAME's name (RFC 1034).
 #   The prefix moves the ownership record next to it instead of on it.
@@ -165,7 +165,7 @@ spec:
           chart:
             spec:
               chart: external-dns
-              version: 1.23.0  # appVersion 0.23.0
+              version: 1.24.0  # appVersion 0.24.0
               sourceRef:
                 kind: HelmRepository
                 name: external-dns

@@ -82,8 +82,8 @@ VictoriaMetrics repositories, and writes them as `VMRule`s. Unpinned, two
 installs of one socle version could load different rules.
 
 **Decision.** Every source the chart reads is pinned to a tag: kube-prometheus
-v0.19.0, VictoriaMetrics v1.154.0, operator v0.75.0, VictoriaLogs v1.53.0,
-VictoriaTraces v0.10.0, the versions the chart runs. The groups that read the
+v0.19.0, VictoriaMetrics v1.158.0, operator v0.76.0, VictoriaLogs v1.56.0,
+VictoriaTraces v0.13.0, the versions the chart runs. The groups that read the
 control plane are off with its scrape. The socle's own rules, Flux and the
 collectors, are `VMRule`s in their modules, checked with `vmalert -dryRun` in
 CI. `defaultRules.sources` is refused in `values`.
@@ -95,7 +95,7 @@ move to the versions the chart runs, not past them. vmalert selects every
 `VMRule`; the operator's webhook refuses one that does not parse, so a
 client's typo silences nothing else.
 
-**Sources.** The chart's `defaultRules.sources` and sync job v0.0.17; the
+**Sources.** The chart's `defaultRules.sources` and sync job v0.0.20; the
 operator's admission webhook.
 
 ## MONITORING-04: Upstream severities, info to null
@@ -227,7 +227,7 @@ narrower role until told `configmap`.
 **Consequences.** Grafana reads no Secret. A dashboard or datasource in a
 Secret is not loaded.
 
-**Sources.** The grafana chart 13.2.7 `templates/clusterrole.yaml`; measured
+**Sources.** The grafana chart 14.5.1 `templates/clusterrole.yaml`; measured
 on k3s, 2026-10-12.
 
 ## MONITORING-11: The VictoriaLogs plugin downloaded at start
@@ -235,7 +235,7 @@ on k3s, 2026-10-12.
 **accepted** · 2026-10-12 · [`oci/catalog/monitoring/resourceset.yaml`](../../oci/catalog/monitoring/resourceset.yaml)
 
 **Decision.** While logs are on, Grafana's `plugins` list
-`victoriametrics-logs-datasource@0.33.1`; Grafana downloads it at start, and
+`victoriametrics-logs-datasource@0.36.1`; Grafana downloads it at start, and
 the chart provisions the VictoriaLogs datasource only when it is listed.
 Restates GRAFANA-02 of 0.1.
 
@@ -247,7 +247,8 @@ socle-built image.
 and traces are unaffected.
 
 **Sources.** The chart's `defaultDatasources` template; the VictoriaLogs
-Grafana datasource 0.33.1.
+Grafana datasource 0.36.1, which needs VictoriaLogs v1.54.0 and Grafana
+10.4.0 or newer.
 
 ## MONITORING-12: Each module brings its own monitoring, only while it is on
 
@@ -316,7 +317,7 @@ a container that leaves one out gets 500m CPU, 2 GiB of memory and 1 GiB of
 disk, and the disk request becomes the container's limit. Autopilot raises
 the CPU of a pod above 6.5 GiB a vCPU. The operator adds its own defaults
 only for a resource the object leaves out, and none for disk
-(operator v0.75.0, `build.Resources`, `VM_CONFIG_RELOADER_REQUEST_*`).
+(operator v0.76.0, `build.Resources`, `VM_CONFIG_RELOADER_REQUEST_*`).
 
 **Consequences.** The same requests on every cloud; on EKS they only
 schedule, and under DiskPressure the kubelet evicts first the pods furthest
@@ -326,7 +327,7 @@ whose dashboards, queue or `emptyDir`-held data outgrow it raises it in
 retention, data to keep belongs on a claim.
 
 **Sources.** [Resource requests in Autopilot](https://docs.cloud.google.com/kubernetes-engine/docs/concepts/autopilot-resource-requests);
-VictoriaMetrics operator v0.75.0 `internal/config/config.go` and
+VictoriaMetrics operator v0.76.0 `internal/config/config.go` and
 `internal/controller/operator/factory/build/container.go`; the
 victoria-metrics-k8s-stack chart 0.95.2's values; GKE sandbox, 2026-10-07
 (PR #84: every socle pod reserved 1 GiB of disk before).
@@ -469,15 +470,15 @@ own rule groups and its `node-exporter-full` dashboard. It does not with the
 recording rules of the `kubernetes` source built on node-exporter's
 metrics: `kube-prometheus-node-recording.rules` and four rules of
 `node.rules`. On GKE Autopilot they recorded nothing, and vmalert's
-`RecordingRulesNoData` fired for each of them, for good (#129). Nor with
-kube-prometheus' node dashboards, which stayed empty.
+`RecordingRulesNoData` fired for each of them, for good (#129).
+kube-prometheus' node dashboards, which stayed empty too, are off by the
+chart's own default since 0.100.0, on every cloud.
 
 **Decision.** gcp's cloud values turn off
-`kube-prometheus-node-recording.rules`, the four node-exporter rules of
-`node.rules` by their record names, and the dashboards `nodes`,
-`node-rsrc-use`, `node-cluster-rsrc-use`, `nodes-aix` and `nodes-darwin`.
-`node.rules` itself stays: its `node_namespace_pod:kube_pod_info:` reads
-kube-state-metrics, and other rules join on it.
+`kube-prometheus-node-recording.rules` and the four node-exporter rules of
+`node.rules` by their record names; the dashboards need nothing of the
+socle's. `node.rules` itself stays: its `node_namespace_pod:kube_pod_info:`
+reads kube-state-metrics, and other rules join on it.
 
 **Consequences.** No recording rule without data on gcp, nothing in
 Grafana that can only be empty. The chart's sync job skips a rule by its
@@ -512,3 +513,25 @@ false positive and mutes them with a route of its own.
 **Sources.** #129; kube-prometheus v0.19.0 `kubernetes-resources`;
 [Autopilot overview](https://cloud.google.com/kubernetes-engine/docs/concepts/autopilot-overview).
 
+## MONITORING-20: The operator's CRDs replaced with the chart
+
+**accepted** · 2026-12-21 · [`oci/catalog/monitoring/resourceset.yaml`](../../oci/catalog/monitoring/resourceset.yaml)
+
+**Context.** The stack chart sets the operator's `crds.plain`, so its CRDs
+ship in a `crds/` folder rather than as templates: Helm installs them once,
+never upgrades them, never deletes them. Flux's default policy, `Create`, adds a
+missing CRD and leaves an existing one as it is: a new operator would run on
+the CRDs of the first install, and the API server would drop the fields they
+do not know. Operator v0.76.0 adds a CRD (`VMEstimator`) and exits at start
+when one it watches is missing.
+
+**Decision.** The HelmRelease sets `crds: CreateReplace` on install and on
+upgrade, as karpenter's does.
+
+**Consequences.** The CRDs are always the chart's. A CRD edited by hand is
+put back at the next chart version. Turning the module off still keeps them,
+and with them the kinds a client's own `VMRule` or `VMServiceScrape` needs.
+
+**Sources.** The chart 0.100.2's `victoria-metrics-operator.crds.plain`; the
+operator v0.76.0 release notes; helm-controller's `internal/action/crds.go`
+and its HelmRelease v2 reference, `.spec.upgrade.crds`.

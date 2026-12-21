@@ -103,7 +103,7 @@ module then adds the same lines to ArgoCD's `configs.ssh.extraHosts`.
 `known_hosts` the client sets meanwhile. A self-hosted GitLab works with no
 step beyond the input.
 
-**Sources.** GitHub, "GitHub's SSH key fingerprints" · `https://api.github.com/meta` · argo-cd chart 10.10.5 `values.yaml` (`configs.ssh`).
+**Sources.** GitHub, "GitHub's SSH key fingerprints" · `https://api.github.com/meta` · argo-cd chart 10.20.12 `values.yaml` (`configs.ssh`).
 
 ## GITOPS-05: Flux keeps the helm parameters ArgoCD Image Updater writes
 
@@ -114,7 +114,7 @@ argocd-image-updater module runs, writes the new tag or digest to
 `spec.source.helm.parameters`, or `spec.sources[N].helm.parameters`, of an
 Application, by an Update through the Kubernetes API. Under this module
 those Applications are applied by Flux, with server-side apply, as
-`kustomize-controller`. The Application CRD of argo-cd v3.5.5 has no
+`kustomize-controller`. The Application CRD of argo-cd v3.6.6 has no
 `x-kubernetes-list-type` and no `x-kubernetes-map-type` anywhere.
 `spec.source` is an object, merged field by field: Flux owns `repoURL`,
 `path`, `helm.valueFiles`, Image Updater owns `helm.parameters`, and neither
@@ -165,9 +165,12 @@ children; ArgoCD manages no Application.
 **Consequences.** `write-back argocd` works on single- and multi-source
 Applications up to five sources; a sixth needs a client rule. The cluster's
 `helm.parameters` win over Git on every Application of the path: a client
-who sets them in Git sees them applied on creation only. Owed on a real
+who sets them in Git sees them applied on creation only. Image Updater
+v1.5.1 writes back the whole `spec` it read at the start of its cycle: a
+change Flux applies in the seconds between is reverted, until Flux's next
+reconciliation, at most 10 minutes later, applies it again. Owed on a real
 cluster: a `valueFiles` change in Git still applies while the parameters
 stay. The e2e proves the rule on floci: a merge patch of the parameters by
 another manager survives a forced reconciliation.
 
-**Sources.** #131, #132 · argo-cd v3.5.5 `manifests/crds/application-crd.yaml` · Flux `Kustomization` v1, Ignore Rules · `fluxcd/pkg/ssa` v0.76.2 `manager_apply.go` · Argo CD Image Updater, write-back methods.
+**Sources.** #131, #132 · argo-cd v3.6.6 `manifests/crds/application-crd.yaml` · Flux `Kustomization` v1, Ignore Rules · `fluxcd/pkg/ssa` v0.76.2 `manager_apply.go` · Argo CD Image Updater, write-back methods; its `pkg/argocd/argocd.go` (`UpdateSpec`) at v1.5.1 and [issue 1926](https://github.com/argoproj-labs/argocd-image-updater/issues/1926).

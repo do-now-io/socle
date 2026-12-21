@@ -63,7 +63,7 @@ kube = {
 
     node_agent = false # default: eks_addons.efs_csi; the node-agent for EFS volumes, a privileged DaemonSet; refused on gcp
 
-    # Any value of the velero chart 12.2.1; yours win over the socle's.
+    # Any value of the velero chart 12.2.6; yours win over the socle's.
     values = {
       resources     = { limits = { memory = "1Gi" } }
       configuration = { logFormat = "json" }
@@ -109,11 +109,12 @@ kube = {
 <details>
 <summary>Under the hood</summary>
 
-**Installed**: chart `velero` 12.2.1 (Velero 1.18.2) from
+**Installed**: chart `velero` 12.2.6 (Velero 1.18.2) from
 `https://vmware-tanzu.github.io/helm-charts`, with
-`velero-plugin-for-aws:v1.14.4` on aws, `velero-plugin-for-gcp:v1.14.4` on
+`velero-plugin-for-aws:v1.14.5` on aws, `velero-plugin-for-gcp:v1.14.5` on
 gcp, in the `velero` namespace (Pod Security `restricted`, `privileged` with
-the node-agent). The module
+the node-agent). The plugins follow Velero's minor: v1.14.x pairs with 1.18.x,
+and v1.15.x waits for 1.19. The module
 ([`oci/catalog/velero`](../../oci/catalog/velero/resourceset.yaml)) is what
 every cloud shares: the chart, one `Schedule` per policy and the warning
 admission policy. What is aws's
@@ -152,7 +153,7 @@ for `velero/velero-server`'s own Workload Identity principal
 — no Google service account, no key. The plugin then needs a
 `serviceAccount` in the storage location to start, used only to sign
 download URLs: the socle sets the placeholder `no-google-service-account`
-(`object_store.go`, velero-plugin-for-gcp v1.14.4). A client who wants
+(`object_store.go`, velero-plugin-for-gcp v1.14.5). A client who wants
 signed URLs creates a Google service account, grants velero-server's
 principal `roles/iam.serviceAccountTokenCreator` on it, and replaces
 `configuration.backupStorageLocation` in `values` with its e-mail. No

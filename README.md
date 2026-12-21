@@ -122,8 +122,8 @@ The version is the upstream application's, pinned in the module.
 
 | Module | What it does | Version | Default | Clouds | Notes |
 | --- | --- | --- | :---: | --- | --- |
-| [`argocd`](docs/catalog/argocd.md) | GitOps for your applications. Flux runs the socle, and ArgoCD runs your apps | 3.5.5 | on | All | |
-| [`argocd_image_updater`](docs/catalog/argocd-image-updater.md) | New image tags in your registry reach your applications, without a commit | 1.3.1 | off | All | Needs `argocd`; with `repositories`, `crossplane` for its read-only access: an ECR role on AWS, an Artifact Registry reader binding on GCP |
+| [`argocd`](docs/catalog/argocd.md) | GitOps for your applications. Flux runs the socle, and ArgoCD runs your apps | 3.6.7 | on | All | |
+| [`argocd_image_updater`](docs/catalog/argocd-image-updater.md) | New image tags in your registry reach your applications, without a commit | 1.5.1 | off | All | Needs `argocd`; with `repositories`, `crossplane` for its read-only access: an ECR role on AWS, an Artifact Registry reader binding on GCP |
 | [`gitops`](docs/catalog/gitops.md) | Flux applies your repository's entry point, your root Applications; ArgoCD reads the repository with the same read-only key | — | off | All | Needs `argocd`; the deploy key in `gitops_ssh_key`, or a public `https://` repository |
 
 ### Monitoring
@@ -132,39 +132,39 @@ The stack's design: [Observability](docs/architecture/observability.md).
 
 | Module | What it does | Version | Default | Clouds | Notes |
 | --- | --- | --- | :---: | --- | --- |
-| [`monitoring`](docs/catalog/monitoring.md) | The stack in one release: metrics, logs and traces storage, the cluster scraped, Grafana, and kube-prometheus-stack's alert rules | 0.96.0 | on | All | Traces and alerting off by default |
-| [`otel_agent`](docs/catalog/otel-agent.md) | Node-level OpenTelemetry collector: container logs | 0.160.0 | on | All | Runs while monitoring's logs are on |
-| [`otel_gateway`](docs/catalog/otel-gateway.md) | Cluster-level collector: your applications' OTLP and the Kubernetes events | 0.160.0 | on | All | |
+| [`monitoring`](docs/catalog/monitoring.md) | The stack in one release: metrics, logs and traces storage, the cluster scraped, Grafana, and kube-prometheus-stack's alert rules | 0.100.2 | on | All | Traces and alerting off by default |
+| [`otel_agent`](docs/catalog/otel-agent.md) | Node-level OpenTelemetry collector: container logs | 0.167.0 | on | All | Runs while monitoring's logs are on |
+| [`otel_gateway`](docs/catalog/otel-gateway.md) | Cluster-level collector: your applications' OTLP and the Kubernetes events | 0.167.0 | on | All | |
 | [`metrics_server`](docs/catalog/metrics-server.md) | The resource metrics API behind `kubectl top` and CPU or memory autoscaling | 0.9.0 | on | AWS | GKE, AKS and Kapsule ship their own |
 
 ### Security
 
 | Module | What it does | Version | Default | Clouds | Notes |
 | --- | --- | --- | :---: | --- | --- |
-| [`kyverno`](docs/catalog/kyverno.md) | The Kyverno admission engine, with no policy | 1.19.1 | off | All | Its webhooks never see the socle's namespaces |
-| [`kyverno_policies`](docs/catalog/kyverno-policies.md) | Pod Security Standards, requests required, no `latest` tag, a registry allow-list, all in Audit; `enforce` makes a policy a native refusal | 1.19.1 | off | All | Needs `kyverno`; judges your applications, never the socle |
-| [`external_secrets`](docs/catalog/external-secrets.md) | Kubernetes Secrets read from the cloud's secret manager, kept in step when they rotate | 2.13.0 | off | All | With `crossplane`: read-only access on a secret-name prefix — its own role on AWS, a conditional binding on GCP — and the `secret-manager` store |
-| [`reloader`](docs/catalog/reloader.md) | Rolls a workload when a ConfigMap or Secret it reads changes | 1.4.22 | off | All | Opt-in per workload, by annotation |
+| [`kyverno`](docs/catalog/kyverno.md) | The Kyverno admission engine, with no policy | 1.20.0 | off | All | Its webhooks never see the socle's namespaces |
+| [`kyverno_policies`](docs/catalog/kyverno-policies.md) | Pod Security Standards, requests required, no `latest` tag, a registry allow-list, all in Audit; `enforce` makes a policy a native refusal | 1.20.0 | off | All | Needs `kyverno`; judges your applications, never the socle |
+| [`external_secrets`](docs/catalog/external-secrets.md) | Kubernetes Secrets read from the cloud's secret manager, kept in step when they rotate | 3.0.0 | off | All | With `crossplane`: read-only access on a secret-name prefix — its own role on AWS, a conditional binding on GCP — and the `secret-manager` store |
+| [`reloader`](docs/catalog/reloader.md) | Rolls a workload when a ConfigMap or Secret it reads changes | 1.4.25 | off | All | Opt-in per workload, by annotation |
 
 ### Networking and exposure
 
 | Module | What it does | Version | Default | Clouds | Notes |
 | --- | --- | --- | :---: | --- | --- |
 | [`gateway_api`](docs/catalog/gateway-api.md) | Gateway API CRDs and the shared `public` and `private` Gateways | 1.6.3 | on | All | On GCP the CRDs and the controller are GKE's: the module creates the shared Gateways on Google's load balancers |
-| [`external_dns`](docs/catalog/external-dns.md) | Publishes routes into the cloud's DNS zone | 0.23.0 | off | All | Turned on for you on AWS and GCP once a certificate is set and Crossplane can give it access |
+| [`external_dns`](docs/catalog/external-dns.md) | Publishes routes into the cloud's DNS zone | 0.24.0 | off | All | Turned on for you on AWS and GCP once a certificate is set and Crossplane can give it access |
 
 ### Cloud resources
 
 | Module | What it does | Version | Default | Clouds | Notes |
 | --- | --- | --- | :---: | --- | --- |
-| [`crossplane`](docs/catalog/crossplane.md) | Lets each module declare its own cloud IAM | 2.4.2 | off | All | Needed by `velero` and `karpenter`, and on AWS and GCP by `external_dns`, `keda` (`services`), `external_secrets` and `argocd_image_updater` (`repositories`) for their own access; on GCP no Google service account |
+| [`crossplane`](docs/catalog/crossplane.md) | Lets each module declare its own cloud IAM | 2.5.0 | off | All | Needed by `velero` and `karpenter`, and on AWS and GCP by `external_dns`, `keda` (`services`), `external_secrets` and `argocd_image_updater` (`repositories`) for their own access; on GCP no Google service account |
 
 ### Autoscaling
 
 | Module | What it does | Version | Default | Clouds | Notes |
 | --- | --- | --- | :---: | --- | --- |
-| [`keda`](docs/catalog/keda.md) | Event-driven autoscaling, down to zero | 2.21.0 | off | All | |
-| [`karpenter`](docs/catalog/karpenter.md) | Nodes for your workloads, launched for what is Pending, Spot and Graviton first, removed when empty; a private pool, and a public one for traffic-heavy workloads (no NAT Gateway) | 1.15.0 | off | AWS | Needs `crossplane`; GKE Autopilot provisions its own nodes |
+| [`keda`](docs/catalog/keda.md) | Event-driven autoscaling, down to zero | 2.21.2 | off | All | |
+| [`karpenter`](docs/catalog/karpenter.md) | Nodes for your workloads, launched for what is Pending, Spot and Graviton first, removed when empty; a private pool, and a public one for traffic-heavy workloads (no NAT Gateway) | 1.15.5 | off | AWS | Needs `crossplane`; GKE Autopilot provisions its own nodes |
 
 ### Backup
 

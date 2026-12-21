@@ -441,14 +441,14 @@ locals {
   ]
   # The policies kyverno_policies renders, by what turns them on: what
   # kube.kyverno_policies.enforce may name. The chart's lists are those of
-  # kyverno-policies 3.9.1 (templates/baseline, templates/restricted); the
+  # kyverno-policies 3.10.0 (templates/baseline, templates/restricted); the
   # socle's are in oci/catalog/kyverno-policies/resourceset.yaml.
   kyverno_policies = {
     baseline = [
       "disallow-capabilities", "disallow-host-namespaces", "disallow-host-path",
-      "disallow-host-ports", "disallow-host-process", "disallow-privileged-containers",
-      "disallow-proc-mount", "disallow-selinux", "restrict-apparmor-profiles",
-      "restrict-seccomp", "restrict-sysctls",
+      "disallow-host-ports", "disallow-host-probes", "disallow-host-process",
+      "disallow-privileged-containers", "disallow-proc-mount", "disallow-selinux",
+      "restrict-apparmor-profiles", "restrict-seccomp", "restrict-sysctls",
     ]
     restricted = [
       "disallow-capabilities-strict", "disallow-privilege-escalation", "require-run-as-non-root-user",

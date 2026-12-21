@@ -2,8 +2,9 @@
 # never again: it started before Flux, so it runs with its Gateway controller
 # off. This Job restarts it once the CRDs are established (the Kustomization
 # that applies it depends on them). It completes and stays; Flux re-applies it
-# unchanged, so the operator restarts once per cluster. Restarting the
-# operator does not touch the datapath: the agents keep serving traffic.
+# unchanged, so the operator restarts once per cluster, and once more when
+# the image below moves. Restarting the operator does not touch the datapath:
+# the agents keep serving traffic.
 #
 # The Job and its service account live in flux-system, beside the rest of the
 # socle; only the grant sits in kube-system, where the operator is.
@@ -53,6 +54,11 @@ kind: Job
 metadata:
   name: cilium-operator-restart-for-gateway-api
   namespace: flux-system
+  annotations:
+    # A Job's template is immutable: without this, a new image digest fails
+    # the Kustomization, and the Gateways that wait for it, on a cluster that
+    # already ran the Job.
+    kustomize.toolkit.fluxcd.io/force: enabled
 spec:
   backoffLimit: 6
   template:
@@ -70,8 +76,8 @@ spec:
           type: RuntimeDefault
       containers:
         - name: restart
-          # v2.9.6
-          image: ghcr.io/fluxcd/flux-cli@sha256:b1ac18156f227af9a524b842a96f2c20986c7a779ef721df3ba4e4540f449d76
+          # v2.10.2
+          image: ghcr.io/fluxcd/flux-cli@sha256:93ea80c999baa0638323fda24a74780ec74ae28c2866f8a1c8dfb39d0466122f
           command: ["kubectl"]
           args: ["-n", "kube-system", "rollout", "restart", "deployment/cilium-operator"]
           securityContext:

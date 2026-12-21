@@ -88,7 +88,7 @@ spec:
             mediaType: application/vnd.cncf.helm.chart.content.v1.tar+gzip
             operation: copy
           ref:
-            tag: 3.9.1  # appVersion v1.19.1
+            tag: 3.10.0  # appVersion v1.20.0
         ---
         # The socle's own chart values. (No template delimiters of the operator
         # in these comments: it templates them too.)
@@ -103,9 +103,6 @@ spec:
             fluxcd.controlplane.io/reconcile: << if inputs.modules.kyverno_policies.enabled >>enabled<< else >>disabled<< end >>
         data:
           values.yaml: |
-            # CEL ValidatingPolicy, the chart's default and Kyverno's direction;
-            # the legacy ClusterPolicy kind is deprecated upstream.
-            policyType: ValidatingPolicy
             podSecurityStandard: << inputs.modules.kyverno_policies.profile | quote >>
             podSecuritySeverity: medium
             # Every policy reports; none refuses unless the client says so.
@@ -302,11 +299,9 @@ spec:
           # Every policy matches Pods only: the pod-controller autogen, which
           # would also match each Deployment, StatefulSet, Job…, is off. Kyverno
           # only compiles a policy into a native ValidatingAdmissionPolicy with
-          # that autogen off, and decides once, on the status it reads at that
-          # moment (measured on 1.19.1: a policy created with autogen on and
-          # switched later keeps "skip generating ValidatingAdmissionPolicy: pod
-          # controllers autogen is enabled" until its spec changes again). Off
-          # from the first install, the switch below always takes.
+          # that autogen off (1.20.0 reads it from the spec, generate-vap.go):
+          # on, it answers "skip generating ValidatingAdmissionPolicy: pod
+          # controllers autogen is enabled". The chart has no value for it.
           #
           # An Enforce policy is then compiled by Kyverno into a native
           # ValidatingAdmissionPolicy and its binding, owned by the policy: the

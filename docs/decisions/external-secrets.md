@@ -19,16 +19,19 @@ it.
 name. Each entry is validated at plan: no wildcard, no leading or trailing `/`.
 
 **Context.** A namespaced `SecretStore` with no `auth` block falls back to the
-controller's own role, and the chart aggregates ESO's kinds into `edit` and
-`admin`: anyone who can create a `SecretStore` reads what the role reads,
-whatever fence the socle's store carries.
+controller's own role: anyone who can create a `SecretStore` reads what the
+role reads, whatever fence the socle's store carries. The chart's 2.x gave
+that right to `edit` and `admin`; since 3.0 they write `ExternalSecret` only,
+and stores take `external-secrets-platform-admin`, bound to nobody. The
+socle's store stays open to every namespace.
 
 **Consequences.** Every namespace that may create an `ExternalSecret` or a
 `SecretStore` reads every secret under the prefixes. Two clusters in one
 account never read each other's secrets unless listed. Per-team isolation is
 the client's.
 
-**Sources.** ESO v2.11.0 provider resolution for a store without `auth`; the chart's `rbac.aggregateToEdit`.
+**Sources.** ESO v2.11.0 provider resolution for a store without `auth`; the chart's `rbac.aggregateToEdit`;
+[ESO's 3.0 migration guide](https://external-secrets.io/latest/guides/migration-3.0/).
 
 ## EXTERNAL-SECRETS-02: The socle's store, on aws only
 
@@ -79,7 +82,7 @@ role. Parameter Store is not covered.
 client's objects stay, inert, and Helm adopts the CRDs when it comes back.
 They carry no conversion webhook, so they keep serving with the operator gone.
 
-**Sources.** Helm `helm.sh/resource-policy`; the external-secrets chart 2.11.0.
+**Sources.** Helm `helm.sh/resource-policy`; the external-secrets chart 3.0.0.
 
 ## EXTERNAL-SECRETS-05: The socle's store, on aws and gcp
 

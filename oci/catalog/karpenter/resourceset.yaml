@@ -95,7 +95,7 @@ spec:
             mediaType: application/vnd.cncf.helm.chart.content.v1.tar+gzip
             operation: copy
           ref:
-            tag: 1.15.0  # appVersion 1.15.0
+            tag: 1.15.5  # appVersion 1.15.5
         ---
         # The socle's defaults. Everything the client may override through values.
         apiVersion: v1

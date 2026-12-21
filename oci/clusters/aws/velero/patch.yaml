@@ -286,8 +286,8 @@
                       type: RuntimeDefault
                   containers:
                     - name: sts
-                      # 2.38.1
-                      image: public.ecr.aws/aws-cli/aws-cli@sha256:733d5be1015825e4038c6016f3fa9954868ddee1f611b73be795a9cc2e706bfd
+                      # 2.44.5
+                      image: public.ecr.aws/aws-cli/aws-cli@sha256:ac9e777bb646806860458cb4f10d89301e3208f3c0e8d44dc20fc47af12d0835
                       args: ["sts", "get-caller-identity"]
                       # The one way round the injection: a Secret velero-aws
                       # the client creates, with static keys and, for an
@@ -339,10 +339,11 @@
           # the module's own role. No key anywhere.
           credentials:
             useSecret: false
-          # Pinned with the chart: 1.14.x is the line for Velero 1.18.
+          # Pinned with the chart: 1.14.x is the line for Velero 1.18; 1.15.x
+          # waits for Velero 1.19 (the plugin's compatibility table).
           initContainers:
             - name: velero-plugin-for-aws
-              image: docker.io/velero/velero-plugin-for-aws:v1.14.4
+              image: docker.io/velero/velero-plugin-for-aws:v1.14.5
               imagePullPolicy: IfNotPresent
               # It copies one binary and exits (VELERO-07).
               resources:

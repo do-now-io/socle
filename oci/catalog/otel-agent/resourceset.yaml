@@ -61,7 +61,7 @@ spec:
             mediaType: application/vnd.cncf.helm.chart.content.v1.tar+gzip
             operation: copy
           ref:
-            tag: 0.176.0  # appVersion 0.162.0
+            tag: 0.185.0  # appVersion 0.167.0
         ---
         # The socle's own chart values, as a document rather than the HelmRelease's
         # spec.values: helm-controller merges valuesFrom in order and then
@@ -85,8 +85,8 @@ spec:
             # A constant name for the DaemonSet and its ConfigMap, never a
             # chart-derived one.
             fullnameOverride: otel-agent
-            # otelcol-k8s: the upstream distribution for Kubernetes, 74
-            # components rather than contrib's 251. It has otlp_http but no
+            # otelcol-k8s: the upstream distribution for Kubernetes, 75
+            # components rather than contrib's 256. It has otlp_http but no
             # Prometheus remote-write, which is why every signal crosses as OTLP.
             image:
               repository: ghcr.io/open-telemetry/opentelemetry-collector-releases/opentelemetry-collector-k8s
@@ -161,6 +161,9 @@ spec:
                   logs:
                     # The logsCollection preset adds file_log to this list and the
                     # kubernetesAttributes preset k8s_attributes to the processors.
+                    # batch is deprecated since 0.167.0, its removal planned for
+                    # 0.177.0; kept while the chart's own pipelines keep it. The
+                    # exporters' sending_queue.batch replaces it.
                     receivers: []
                     processors:
                       - memory_limiter

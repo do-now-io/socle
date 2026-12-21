@@ -25,7 +25,7 @@ boundary denies ([CROSSPLANE-01](crossplane.md#crossplane-01-the-boundary-is-an-
 socle. Resources are `*` within each statement. The client keeps `services`
 and the foundations' `allowed_services` in step; a drift fails at IAM.
 
-**Sources.** KEDA 2.21.0 `pkg/scalers/aws_*_scaler.go` and `pkg/scalers/aws/aws_config_cache.go`; EKS Pod Identity.
+**Sources.** KEDA 2.21.2 `pkg/scalers/aws_*_scaler.go` and `pkg/scalers/aws/aws_config_cache.go`; EKS Pod Identity.
 
 ## KEDA-02: On GCP, one Cloud Monitoring read on the operator's principal
 
@@ -59,4 +59,4 @@ cluster per project. The ordering on `keda-access` and the
 `socle.do-now.io/cloud-access` annotation are kept though GKE hands out
 tokens at call time: the same chain as on AWS.
 
-**Sources.** KEDA 2.21.0 `pkg/scalers/gcp_pubsub_scaler.go`, `pkg/scalers/gcp/gcp_stackdriver_client.go`, `pkg/scalers/gcp/gcp_common.go` · [Workload Identity Federation for GKE](https://cloud.google.com/kubernetes-engine/docs/concepts/workload-identity) · [Cloud Monitoring roles](https://cloud.google.com/monitoring/access-control) · [KEDA GCP deprecations, 2025-09-15](https://keda.sh/blog/2025-09-15-gcp-deprecations).
+**Sources.** KEDA 2.21.2 `pkg/scalers/gcp_pubsub_scaler.go`, `pkg/scalers/gcp/gcp_stackdriver_client.go`, `pkg/scalers/gcp/gcp_common.go` · [Workload Identity Federation for GKE](https://cloud.google.com/kubernetes-engine/docs/concepts/workload-identity) · [Cloud Monitoring roles](https://cloud.google.com/monitoring/access-control) · [KEDA GCP deprecations, 2025-09-15](https://keda.sh/blog/2025-09-15-gcp-deprecations).

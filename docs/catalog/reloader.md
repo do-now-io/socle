@@ -38,7 +38,7 @@ kube = {
   reloader = {
     enabled = false # off by default; it reads every ConfigMap and Secret of the cluster
 
-    # Any value of the reloader chart 2.2.18; yours win over the socle's.
+    # Any value of the reloader chart 2.2.21; yours win over the socle's.
     values = {
       reloader = {
         logFormat      = "json"
@@ -77,7 +77,7 @@ kube = {
 <details>
 <summary>Under the hood</summary>
 
-**Installed**: chart `reloader` 2.2.18 (Reloader v1.4.22) from
+**Installed**: chart `reloader` 2.2.21 (Reloader v1.4.25) from
 `oci://ghcr.io/stakater/charts`, in the `reloader` namespace (Pod Security
 `restricted`): one Deployment `reloader`, one replica. Its ClusterRole lists
 and watches every ConfigMap and Secret; the chart's scoped mode

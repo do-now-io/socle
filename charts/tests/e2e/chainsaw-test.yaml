@@ -67,6 +67,7 @@ spec:
                         - disallow-host-namespaces
                         - disallow-host-path
                         - disallow-host-ports
+                        - disallow-host-probes
                         - disallow-host-process
                         - disallow-latest-tag
                         - disallow-privilege-escalation
@@ -390,6 +391,7 @@ spec:
                         - disallow-host-namespaces
                         - disallow-host-path
                         - disallow-host-ports
+                        - disallow-host-probes
                         - disallow-host-process
                         - disallow-latest-tag
                         - disallow-privilege-escalation

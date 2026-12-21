@@ -185,7 +185,7 @@ spec:
           chart:
             spec:
               chart: keda
-              version: 2.21.0  # appVersion 2.21.0
+              version: 2.21.2  # appVersion 2.21.2
               sourceRef:
                 kind: HelmRepository
                 name: kedacore

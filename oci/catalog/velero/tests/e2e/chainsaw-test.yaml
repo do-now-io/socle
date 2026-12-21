@@ -845,7 +845,7 @@ spec:
                   spec:
                     serviceAccountName: velero-server
                     (initContainers[?name == 'velero-plugin-for-aws'] || `[]`):
-                      - image: docker.io/velero/velero-plugin-for-aws:v1.14.4
+                      - image: docker.io/velero/velero-plugin-for-aws:v1.14.5
                     # No CSI snapshot controller on floci's k3s: no EnableCSI,
                     # which would fail every backup on the missing kinds.
                     (containers[?name == 'velero'] || `[]`):

@@ -91,7 +91,7 @@ kube = {
       }
     }
 
-    # Any value of the victoria-metrics-k8s-stack chart 0.96.0; yours win.
+    # Any value of the victoria-metrics-k8s-stack chart 0.100.2; yours win.
     # Numeric flags as strings: Helm renders a million as 1e+06.
     values = {
       vmsingle = { spec = { extraArgs = { "storage.maxHourlySeries" = "1000000" } } }
@@ -129,9 +129,16 @@ kube = {
   outside raises the alarm. **Never silence the Watchdog**: that stops the
   pings too. `watchdog = false` turns it off, visibly in review.
 - **The rules and dashboards are downloaded** from `raw.githubusercontent.com`
-  by the chart's sync job, at the tags the socle pins. A cluster without
+  by the chart's sync job, the rules at the tags the socle pins, the
+  dashboards from their projects' main branch. A cluster without
   egress there gets the stack with neither. The VictoriaLogs Grafana plugin
   comes from grafana.com the same way.
+- **Part of kube-prometheus' dashboards is off**, the chart's default: the
+  ones with no data here (`apiserver`, `prometheus`, Windows, AIX, macOS) and
+  the ones that overlap the Kubernetes / Views dashboards and
+  `node-exporter-full` (`k8s-resources-*`, `nodes`, `node-*rsrc-use`,
+  `persistentvolumesusage`). Bring one back in `values`:
+  `defaultDashboards = { dashboards = { k8s-resources-pod = { enabled = true } } }`.
 - **Every pod annotated** `prometheus.io/scrape: "true"` is scraped, with
   `prometheus.io/port`, `path` and `scheme` saying where; its `job` is the
   pod's `app.kubernetes.io/name`, else its `app` label, else `kubernetes-pods`. A pod that declares container ports must
@@ -159,8 +166,7 @@ kube = {
 - **On gcp there is no node-exporter**: GKE Autopilot refuses its host
   network, host PID and `hostPath`, so what reads it alone is off too: its
   rules, the recording rules built on it (`kube-prometheus-node-recording.rules`
-  and four of `node.rules`) and its dashboards (`node-exporter-full`, `nodes`,
-  `node-rsrc-use`, `node-cluster-rsrc-use`, `nodes-aix`, `nodes-darwin`).
+  and four of `node.rules`) and its dashboard, `node-exporter-full`.
   Autopilot collects the nodes' metrics itself, into Cloud Monitoring.
 - **On gcp, `KubeCPUOvercommit` and `KubeMemoryOvercommit` are off**: they
   compare the pods' requests with the nodes there are, less the largest;
@@ -196,12 +202,12 @@ kube = {
 <details>
 <summary>Under the hood</summary>
 
-**Installed**: chart `victoria-metrics-k8s-stack` 0.96.0 from
+**Installed**: chart `victoria-metrics-k8s-stack` 0.100.2 from
 `oci://ghcr.io/victoriametrics/helm-charts`, release `monitoring` in the
-`monitoring` namespace: the VictoriaMetrics operator v0.75.0, and through its
-objects VictoriaMetrics v1.154.0, VictoriaLogs v1.53.0, VictoriaTraces
-v0.10.0, vmagent, vmalert, Alertmanager v0.34.0, kube-state-metrics 2.20.0,
-node-exporter 1.12.1 and Grafana 13.2.3. Services, in-cluster only, no
+`monitoring` namespace: the VictoriaMetrics operator v0.76.0, and through its
+objects VictoriaMetrics v1.158.0, VictoriaLogs v1.56.0, VictoriaTraces
+v0.13.0, vmagent, vmalert, Alertmanager v0.35.0, kube-state-metrics 2.20.0,
+node-exporter 1.13.1 and Grafana 13.3.2. Services, in-cluster only, no
 authentication: `vmsingle-monitoring:8428`, `vlsingle-monitoring:9428`,
 `vtsingle-monitoring:10428`, `vmagent-monitoring:8429`,
 `vmalert-monitoring:8080`, `vmalertmanager-monitoring:9093`, `grafana:80`.
@@ -236,17 +242,19 @@ the socle's `TargetDown` in place of upstream's, and `TooManyScrapeErrors`
 off;
 `-vmalert.proxyURL` with alerting on, so Grafana lists the rules; the
 `cluster` label on every series; the rules' sources pinned to
-kube-prometheus v0.19.0, VictoriaMetrics v1.154.0, operator v0.75.0,
-VictoriaLogs v1.53.0 and VictoriaTraces v0.10.0; Alertmanager's
+kube-prometheus v0.19.0, VictoriaMetrics v1.158.0, operator v0.76.0,
+VictoriaLogs v1.56.0 and VictoriaTraces v0.13.0; Alertmanager's
 configuration from `receivers` and `route`, with the Watchdog's route and
-the `null` route for `info` prepended; the operator's CRDs kept on
-uninstall, so turning the module off never deletes a client's `VMRule`;
+the `null` route for `info` prepended; the operator's CRDs replaced
+with each chart version and never deleted, so turning the module off keeps a
+client's `VMRule`
+([MONITORING-20](../decisions/monitoring.md#monitoring-20-the-operators-crds-replaced-with-the-chart));
 cpu, memory and ephemeral-storage requests on every container, the
 operator's config-reloaders and the chart's hooks included, no limits
 ([MONITORING-13](../decisions/monitoring.md#monitoring-13-requests-on-every-container-disk-included-on-every-cloud)).
 Your `values` are merged over these. On gcp, from
 `oci/clusters/gcp/monitoring/patch.yaml`: node-exporter off with the rules
-and dashboards that read it alone, the overcommit alerts off, and the
+and the dashboard that read it alone, the overcommit alerts off, and the
 `HealthCheckPolicy` above
 ([MONITORING-14](../decisions/monitoring.md#monitoring-14-on-gcp-no-node-exporter-and-grafana-health-checked-on-apihealth)).
 
@@ -254,8 +262,9 @@ and dashboards that read it alone, the overcommit alerts off, and the
 raw.githubusercontent.com and grafana.com.
 
 **Measured** on k3s, 2026-10-12, with the cluster scraped and every part
-on: 211 rules loaded and healthy (209 since the chart 0.96.0), 158 of them alerting; 38,000 series on an
-empty two-node cluster (55,000 before the kubelet's API server and etcd
+on: 211 rules loaded and healthy (209 with the chart 0.96.0; 0.100.2 adds
+`TooManySnapshots` and `TooManyMissedScrapes`), 158 of them alerting; 38,000
+series on an empty two-node cluster (55,000 before the kubelet's API server and etcd
 families were dropped); VictoriaMetrics 53m / 355Mi, vmagent 20m / 141Mi,
 vmalert 11m / 59Mi, Grafana 22m / 517Mi with the stack's 40 dashboards.
 On GKE Autopilot, 2026-10-29, a fresh install on seven nodes: 91,000

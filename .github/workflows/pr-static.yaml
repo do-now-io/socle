@@ -88,7 +88,7 @@ jobs:
       - name: Every alerting rule the socle ships loads in vmalert
         env:
           # renovate: datasource=github-releases depName=VictoriaMetrics/VictoriaMetrics
-          VMALERT_VERSION: v1.154.0
+          VMALERT_VERSION: v1.158.0
         run: |
           base="https://github.com/VictoriaMetrics/VictoriaMetrics/releases/download/${VMALERT_VERSION}"
           curl -sfL "${base}/vmutils-linux-amd64-${VMALERT_VERSION}.tar.gz" | tar xz -C "$RUNNER_TEMP" vmalert-prod
@@ -491,8 +491,8 @@ jobs:
       HELM_UNITTEST_VERSION: 1.2.1
       # The version kyverno_policies' engine runs (oci/catalog/kyverno).
       # renovate: datasource=github-releases depName=kyverno/kyverno extractVersion=^v(?<version>.+)$
-      KYVERNO_VERSION: 1.19.1
-      KYVERNO_SHA256: b38228f367fc0fdc2b08f4c83ea50ac5f16c60ff8d62d76a66157c33c47b70ae
+      KYVERNO_VERSION: 1.20.0
+      KYVERNO_SHA256: 06b8f3ca7b5626473be8fb4d343ad54ab84e317142766f72420e7d44b80942e2
       # renovate: datasource=github-releases depName=controlplaneio-fluxcd/flux-operator extractVersion=^v(?<version>.+)$
       FLUX_OPERATOR_VERSION: 0.61.0
       FLUX_OPERATOR_SHA256: 5720a6b38e48f950dd97cb06f692695700e0239b28503e1926cc28cf8310145c
