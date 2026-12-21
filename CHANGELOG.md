@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.3.0](https://github.com/do-now-io/socle/compare/0.2.1...0.3.0) (2026-12-21)
+
+
+### Features
+
+* **catalog:** gitops module, Flux applies the client's entry point ([b9f7ad0](https://github.com/do-now-io/socle/commit/b9f7ad0f1bab7564c828236f70e1d91d8217159f)), closes [#131](https://github.com/do-now-io/socle/issues/131)
+
+
+### Bug Fixes
+
+* **deps:** every catalog product at its latest release ([e7e557c](https://github.com/do-now-io/socle/commit/e7e557cbbcb26e2412844bc6d7376cd9d8a82ecd)), closes [#103](https://github.com/do-now-io/socle/issues/103)
+* **monitoring:** a fresh GKE Autopilot install fires alerts on a healthy cluster ([2b0b8c8](https://github.com/do-now-io/socle/commit/2b0b8c80c9710609a378d51f1bc122c2b0efd597)), closes [#129](https://github.com/do-now-io/socle/issues/129)
+* **monitoring:** on gcp, no overcommit alert ([4058493](https://github.com/do-now-io/socle/commit/40584937a82c27e2726b2d2d8caaca4aa32561f8)), closes [#129](https://github.com/do-now-io/socle/issues/129)
+* **monitoring:** on gcp, no recording rule or dashboard reads node-exporter ([d359c4e](https://github.com/do-now-io/socle/commit/d359c4ea2a1f2566cf33286adb6a02c67e30871a)), closes [#129](https://github.com/do-now-io/socle/issues/129)
+* **site:** bump vulnerable transitive dependencies ([30cb976](https://github.com/do-now-io/socle/commit/30cb9764b1aeb2896bf13d4bc8eef5a29ecaef08))
+
 ## [0.2.1](https://github.com/do-now-io/socle/compare/0.2.0...0.2.1) (2026-10-27)
 
 
