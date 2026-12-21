@@ -51,7 +51,7 @@ spec:
         mediaType: application/vnd.cncf.helm.chart.content.v1.tar+gzip
         operation: copy
       ref:
-        tag: 0.176.0  # appVersion 0.162.0
+        tag: 0.185.0  # appVersion 0.167.0
     ---
     # The socle's own chart values, as a document rather than the HelmRelease's
     # spec.values: helm-controller merges valuesFrom in order and then
@@ -147,7 +147,8 @@ spec:
               logs:
                 # The applications' OTLP logs; the kubernetesEvents preset adds
                 # k8sobjects to this list and kubernetesAttributes k8s_attributes
-                # to the processors.
+                # to the processors. batch, here and below, is deprecated
+                # upstream: see otel_agent's.
                 receivers:
                   - otlp
                 processors:

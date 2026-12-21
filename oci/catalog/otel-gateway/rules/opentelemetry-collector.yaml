@@ -5,11 +5,11 @@
 # (github.com/samber/awesome-prometheus-alerts, _data/rules.yml at 822af1e),
 # but the enqueue-failed rules' _total suffix: the collector's own Prometheus
 # endpoint names its counters without one (otelcol_receiver_refused_metric_points,
-# measured on 0.160.0). Checked in CI with vmalert -dryRun
+# measured on 0.167.0). Checked in CI with vmalert -dryRun
 # (.github/scripts/check-rules.sh).
 #
 # Not taken: processor refused spans and metric points — the collector no
-# longer reports them (0.160.0 counts items in and out); what the memory
+# longer reports them (0.167.0 counts items in and out); what the memory
 # limiter refuses, the receivers report as refused.
 apiVersion: operator.victoriametrics.com/v1beta1
 kind: VMRule

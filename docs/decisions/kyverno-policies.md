@@ -38,7 +38,8 @@ from its first install.
 
 **Context.** Measured on Kyverno 1.19.1: it generates no native policy while
 pod-controller autogen is on, and decides once; a switch applied later by a
-Helm upgrade never took.
+Helm upgrade never took. 1.20.0 still generates none with autogen on, but reads
+it from the spec, so a later switch takes (`generate-vap.go`, not measured).
 
 **Consequences.** The Enforce switch always takes, in seconds. A Deployment
 whose template violates an enforced policy is admitted; the client sees the

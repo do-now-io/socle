@@ -62,7 +62,7 @@ kube = {
 <details>
 <summary>Under the hood</summary>
 
-**Installed**: chart `podinfo` 6.15.0 from
+**Installed**: chart `podinfo` 7.0.0 from
 `oci://ghcr.io/stefanprodan/charts/podinfo`, in the `hello` namespace.
 
 **What the socle sets**: `replicaCount` from `replicas`; requests 10m CPU,
@@ -70,6 +70,10 @@ kube = {
 Autopilot's CPU:memory ratio); from the cloud step's
 `hello-cloud-values` ConfigMap, `ui.color` and `ui.message` — `message` with
 the cluster name and the cloud appended.
+
+**What chart 7 changed** from 6.x: podinfo's page is a new one, and the chart
+refuses a value it does not know. The values the socle sets kept their names,
+and the image keeps the `sh` and `curl` other modules' e2e tests run in it.
 
 **Cloud access**: none.
 

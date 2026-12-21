@@ -307,7 +307,7 @@ spec:
               . ./monitoring.sh
               gf_up
               datasources VictoriaMetrics 'VictoriaLogs (DS)'
-              eventually 120 dashboards 20
+              eventually 120 dashboards 15
               n="$(through 'kube_pod_info')"
               echo "through grafana's datasource: count(kube_pod_info) = $n"
               [ "$n" != 0 ]

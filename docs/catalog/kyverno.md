@@ -41,7 +41,7 @@ kube = {
   kyverno = {
     enabled = false # off by default; false uninstalls the engine and its CRDs
 
-    # Any value of the kyverno chart 3.9.1; yours win over the socle's.
+    # Any value of the kyverno chart 3.10.0; yours win over the socle's.
     values = {
       crds = {
         annotations = { "helm.sh/resource-policy" = "keep" } # policies survive an off
@@ -74,6 +74,12 @@ kube = {
   `gke-managed-networking-dra-driver`, `gke-managed-parallelstorecsi`,
   `gke-managed-volumepopulator`, `gke-gmp-system`, `gmp-system` and
   `gmp-public`. A selector of your own on GCP keeps these too.
+- **Only `policies.kyverno.io` policies run**: Kyverno 1.20 no longer executes
+  the legacy `kyverno.io` ones (`ClusterPolicy`, `Policy`, `CleanupPolicy`,
+  `PolicyException`). While the cluster holds any, the release refuses to
+  install or upgrade and its `HelmRelease` names them:
+  [migrate them](https://kyverno.io/docs/guides/migration-to-cel/), or set
+  `upgrade.acknowledgeLegacyPoliciesNotEnforced = true` in `values`.
 - **Turning it off removes every Kyverno policy**, yours included, since the
   CRDs go with it. Set `crds.annotations` to keep them, as above.
 - **Turn `kyverno_policies` off first**: `tofu plan` refuses it on with
@@ -85,20 +91,22 @@ kube = {
 <details>
 <summary>Under the hood</summary>
 
-**Installed**: chart `kyverno` 3.9.1 (Kyverno v1.19.1) from
+**Installed**: chart `kyverno` 3.10.0 (Kyverno v1.20.0) from
 `oci://ghcr.io/kyverno/charts/kyverno`, in the `kyverno` namespace.
 
 **What the socle sets**: three admission replicas with a PodDisruptionBudget,
-one background and one reports controller, no cleanup controller,
+one background and one reports controller, no cleanup controller, no
+generation-label webhook ([KYVERNO-05](../decisions/kyverno.md#kyverno-05-no-generation-label-webhook)),
 requests with no limits, scrape annotations and the chart's Grafana
 dashboard. Your `values` are merged over these.
 
 **Requests**: every container states CPU, memory and ephemeral storage, the
-init container and the chart's three hooks (CRD migration, webhook removal,
-scale to zero) included: 64Mi of disk for a controller, 32Mi for an init
-container or a hook, for logs and a small sigstore cache. On GKE Autopilot a
-container that states no disk gets 1Gi reserved and billed. The same on every
-cloud; the chart's own limits on the init container and the hooks stay.
+init container and the chart's four hooks (legacy policy check, CRD migration,
+webhook removal, scale to zero) included: 64Mi of disk for a controller, 32Mi
+for an init container or a hook, for logs and a small sigstore cache. On GKE
+Autopilot a container that states no disk gets 1Gi reserved and billed. The
+same on every cloud; the chart's own limits on the init container and the
+hooks stay.
 
 **On GCP**: the webhooks' `namespaceSelector` also names GKE's namespaces,
 through the cloud's `kyverno-cloud-values` (from

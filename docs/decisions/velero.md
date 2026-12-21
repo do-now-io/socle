@@ -122,7 +122,7 @@ SOCLE-04). Crossplane's bucket role creates and updates buckets under
 client allows; `roles/storage.objectAdmin` is safe there only because
 uniform access leaves no object ACL for its `storage.objects.setIamPolicy`
 to write. Autopilot refuses the node-agent's `hostPath`. With metadata-server
-credentials, velero-plugin-for-gcp v1.14.4 refuses to start without a
+credentials, velero-plugin-for-gcp v1.14.5 refuses to start without a
 `serviceAccount` in the storage location, and uses it only to sign download
 URLs through IAM `signBlob`.
 
@@ -134,7 +134,7 @@ not backed up on gcp. The binding is deleted with the module; the bucket is
 not. Without `roles/storage.objectAdmin` in `gcp.crossplane.allowed_roles`
 the binding stays not `Ready` and the server is never installed.
 
-**Sources.** velero-plugin-for-gcp v1.14.4 `object_store.go`
+**Sources.** velero-plugin-for-gcp v1.14.5 `object_store.go`
 (`initFromComputeEngine`, `CreateSignedURL`); [Uniform bucket-level access](https://cloud.google.com/storage/docs/uniform-bucket-level-access);
 [Workload Identity Federation for GKE](https://cloud.google.com/kubernetes-engine/docs/concepts/workload-identity);
 Chainsaw `velero-module-gke` passed on the sandbox's GKE Autopilot,

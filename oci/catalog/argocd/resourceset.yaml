@@ -55,7 +55,7 @@ spec:
         mediaType: application/vnd.cncf.helm.chart.content.v1.tar+gzip
         operation: copy
       ref:
-        tag: 10.10.5  # appVersion v3.5.5
+        tag: 10.20.12  # appVersion v3.6.6
     ---
     # The socle's own chart values, as a document rather than the HelmRelease's
     # spec.values: helm-controller merges valuesFrom in order and then
@@ -81,12 +81,19 @@ spec:
         fluxcd.controlplane.io/reconcile: << if inputs.modules.argocd.enabled >>enabled<< else >>disabled<< end >>
     data:
       values.yaml: |
-        << if inputs.modules.argocd.domain >>
-        # The chart derives configs.cm.url (and statusbadge.url) from it; the
-        # HTTPRoute below reads its hostname from it too.
         global:
+          # ArgoCD ahead of the chart: v3.6.7 fixes two critical flaws that let
+          # a repository run commands on the repo server (GHSA-32j2-vqvw-hj3m,
+          # GHSA-43vj-mr2c-f2gw), and no chart carries it yet. Its manifests
+          # differ from v3.6.6's by the image alone. Remove this with the next
+          # chart bump, or it holds ArgoCD back.
+          image:
+            tag: v3.6.7
+          << if inputs.modules.argocd.domain >>
+          # The chart derives configs.cm.url (and statusbadge.url) from it; the
+          # HTTPRoute below reads its hostname from it too.
           domain: << inputs.modules.argocd.domain | quote >>
-        << end >>
+          << end >>
         configs:
           cm:
             << if not inputs.modules.argocd.domain >>

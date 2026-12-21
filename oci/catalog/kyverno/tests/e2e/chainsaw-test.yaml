@@ -159,6 +159,15 @@ spec:
                 (contains(webhooks, 'flux-system')): true
                 (contains(webhooks, 'kube-system')): true
                 (contains(webhooks, 'resourceset.fluxcd.controlplane.io/namespace')): true
+        # The one webhook that would fail closed in every namespace is off
+        # (docs/decisions/kyverno.md, KYVERNO-05).
+        - assert:
+            resource:
+              apiVersion: admissionregistration.k8s.io/v1
+              kind: ValidatingWebhookConfiguration
+              metadata:
+                name: kyverno-resource-validating-webhook-cfg
+              (length(webhooks[?name == 'protect-generation-labels.kyverno.svc'] || `[]`)): 0
         # The chart's dashboard, labelled for the grafana module's sidecar.
         - assert:
             resource:

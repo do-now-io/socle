@@ -409,7 +409,7 @@ client's tfvars. Karpenter's nodes and the bootstrap nodes share one
 identity, so Cilium's operator works wherever it lands. Without `ec2`, the
 boundary is the one AWS-18 describes.
 
-**Sources.** [Karpenter 1.15.0 getting started, CloudFormation](https://github.com/aws/karpenter-provider-aws/blob/v1.15.0/website/content/en/preview/getting-started/getting-started-with-karpenter/cloudformation.yaml) · [Karpenter `EC2NodeClass.spec.instanceProfile`](https://karpenter.sh/docs/concepts/nodeclasses/#specinstanceprofile) · [IAM PassRole](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html) · [EKS access entries for nodes](https://docs.aws.amazon.com/eks/latest/userguide/creating-access-entries.html) · [karpenter module](../catalog/karpenter.md).
+**Sources.** [Karpenter 1.15.5 getting started, CloudFormation](https://github.com/aws/karpenter-provider-aws/blob/v1.15.5/website/content/en/preview/getting-started/getting-started-with-karpenter/cloudformation.yaml) · [Karpenter `EC2NodeClass.spec.instanceProfile`](https://karpenter.sh/docs/concepts/nodeclasses/#specinstanceprofile) · [IAM PassRole](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html) · [EKS access entries for nodes](https://docs.aws.amazon.com/eks/latest/userguide/creating-access-entries.html) · [karpenter module](../catalog/karpenter.md).
 
 ## AWS-22: Crossplane manages queues and EventBridge rules under the cluster's prefix
 

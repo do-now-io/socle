@@ -56,23 +56,23 @@ From each `oci/catalog/<module>/resourceset.yaml`. Offered is not proven: CI app
 
 | Module | Chart | Version | App version | Clouds |
 | --- | --- | --- | --- | --- |
-| `hello` | `podinfo`, `oci://ghcr.io/stefanprodan/charts` | `6.15.0` | | all |
+| `hello` | `podinfo`, `oci://ghcr.io/stefanprodan/charts` | `7.0.0` | | all |
 | `gateway_api` | no chart | | | all |
-| `crossplane` | `crossplane`, `https://charts.crossplane.io/stable` | `2.4.2` | v2.4.2; AWS providers v2.9.0 (`provider-family-aws`, `provider-aws-iam`, `provider-aws-eks`, `provider-aws-s3`, `provider-aws-sqs`, `provider-aws-cloudwatchevents`); GCP providers v3.1.0 (`provider-family-gcp`, `provider-gcp-cloudplatform`, `provider-gcp-storage`) | all (providers on aws and gcp) |
-| `external_dns` | `external-dns`, `https://kubernetes-sigs.github.io/external-dns/` | `1.23.0` | 0.23.0 | all |
-| `argocd` | `argo-cd`, `oci://ghcr.io/argoproj/argo-helm` | `10.10.5` | v3.5.5 | all |
-| `argocd_image_updater` | `argocd-image-updater`, `oci://ghcr.io/argoproj/argo-helm` | `1.3.2` | v1.3.1 | all (`repositories` on aws and gcp) |
-| `monitoring` | `victoria-metrics-k8s-stack`, `oci://ghcr.io/victoriametrics/helm-charts` | `0.96.0` | VictoriaMetrics v1.154.0; operator v0.75.0; VictoriaLogs v1.53.0; VictoriaTraces v0.10.0; Alertmanager v0.34.0; kube-state-metrics 2.20.0; node-exporter 1.12.1; Grafana 13.2.3 | all |
-| `otel_agent` | `opentelemetry-collector`, `oci://ghcr.io/open-telemetry/opentelemetry-helm-charts` | `0.176.0` | 0.162.0 | all |
-| `otel_gateway` | `opentelemetry-collector`, same | `0.176.0` | 0.162.0 | all |
-| `keda` | `keda`, `https://kedacore.github.io/charts` | `2.21.0` | 2.21.0 | all (`services` on aws and gcp) |
+| `crossplane` | `crossplane`, `https://charts.crossplane.io/stable` | `2.5.0` | v2.5.0; AWS providers v2.10.0 (`provider-family-aws`, `provider-aws-iam`, `provider-aws-eks`, `provider-aws-s3`, `provider-aws-sqs`, `provider-aws-cloudwatchevents`); GCP providers v3.2.0 (`provider-family-gcp`, `provider-gcp-cloudplatform`, `provider-gcp-storage`) | all (providers on aws and gcp) |
+| `external_dns` | `external-dns`, `https://kubernetes-sigs.github.io/external-dns/` | `1.24.0` | 0.24.0 | all |
+| `argocd` | `argo-cd`, `oci://ghcr.io/argoproj/argo-helm` | `10.20.12` | v3.6.7, ahead of the chart's v3.6.6 | all |
+| `argocd_image_updater` | `argocd-image-updater`, `oci://ghcr.io/argoproj/argo-helm` | `1.5.3` | v1.5.1 | all (`repositories` on aws and gcp) |
+| `monitoring` | `victoria-metrics-k8s-stack`, `oci://ghcr.io/victoriametrics/helm-charts` | `0.100.2` | VictoriaMetrics v1.158.0; operator v0.76.0; VictoriaLogs v1.56.0; VictoriaTraces v0.13.0; Alertmanager v0.35.0; kube-state-metrics 2.20.0; node-exporter 1.13.1; Grafana 13.3.2 | all |
+| `otel_agent` | `opentelemetry-collector`, `oci://ghcr.io/open-telemetry/opentelemetry-helm-charts` | `0.185.0` | 0.167.0 | all |
+| `otel_gateway` | `opentelemetry-collector`, same | `0.185.0` | 0.167.0 | all |
+| `keda` | `keda`, `https://kedacore.github.io/charts` | `2.21.2` | 2.21.2 | all (`services` on aws and gcp) |
 | `metrics_server` | `metrics-server`, `https://kubernetes-sigs.github.io/metrics-server/` | `3.14.0` | 0.9.0 | aws |
-| `karpenter` | `karpenter`, `oci://public.ecr.aws/karpenter` | `1.15.0` | 1.15.0 | aws |
-| `kyverno` | `kyverno`, `oci://ghcr.io/kyverno/charts` | `3.9.1` | v1.19.1 | all |
-| `kyverno_policies` | `kyverno-policies`, `oci://ghcr.io/kyverno/charts` | `3.9.1` | v1.19.1 | all |
-| `external_secrets` | `external-secrets`, `oci://ghcr.io/external-secrets/charts` | `2.13.0` | v2.13.0 | all (its role and store on aws and gcp) |
-| `reloader` | `reloader`, `oci://ghcr.io/stakater/charts` | `2.2.18` | v1.4.22 | all |
-| `velero` | `velero`, `https://vmware-tanzu.github.io/helm-charts` | `12.2.1` | 1.18.2; `velero-plugin-for-aws` v1.14.4; `velero-plugin-for-gcp` v1.14.4 | aws, gcp |
+| `karpenter` | `karpenter`, `oci://public.ecr.aws/karpenter` | `1.15.5` | 1.15.5 | aws |
+| `kyverno` | `kyverno`, `oci://ghcr.io/kyverno/charts` | `3.10.0` | v1.20.0 | all |
+| `kyverno_policies` | `kyverno-policies`, `oci://ghcr.io/kyverno/charts` | `3.10.0` | v1.20.0 | all |
+| `external_secrets` | `external-secrets`, `oci://ghcr.io/external-secrets/charts` | `3.0.0` | v3.0.0 | all (its role and store on aws and gcp) |
+| `reloader` | `reloader`, `oci://ghcr.io/stakater/charts` | `2.2.21` | v1.4.25 | all |
+| `velero` | `velero`, `https://vmware-tanzu.github.io/helm-charts` | `12.2.6` | 1.18.2; `velero-plugin-for-aws` v1.14.5; `velero-plugin-for-gcp` v1.14.5 | aws, gcp |
 
 ### Where it was tested
 

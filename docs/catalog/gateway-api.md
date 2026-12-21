@@ -88,7 +88,8 @@ only the Gateways and the redirect: gcp's patch removes the CRD step,
 because GKE installs and upgrades those CRDs itself.
 
 **What the socle sets**: once the CRDs exist, a Job restarts the Cilium
-operator once per cluster, since it looks for them only at start.
+operator once per cluster, since it looks for them only at start, and once
+more when a socle version moves the Job's image.
 The Gateways' annotations ask the cloud for a load balancer, internal for
 `private`. Their shape is each cloud's own, a step the cloud appends in
 `oci/clusters/<cloud>/gateway-api/patch.yaml`; the CRDs and the class are

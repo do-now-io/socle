@@ -51,7 +51,7 @@ kube = {
     enforce            = []         # policies switched to Enforce, each made native
     allowed_registries = []         # registry hosts, optionally a path; adds restrict-image-registries
 
-    # Any value of the kyverno-policies chart 3.9.1; yours win over the socle's.
+    # Any value of the kyverno-policies chart 3.10.0; yours win over the socle's.
     values = {
       podSecuritySeverity = "high"
       vpolExclude = {
@@ -93,11 +93,15 @@ kube = {
 - **Upgrades**: the names `enforce` accepts are those of the chart version,
   listed in [`catalog.tf`](../../opentofu/bootstrap/catalog.tf); a chart
   upgrade may add or rename one.
+- **The checks follow the cluster's Kubernetes version**, read when the release
+  installs or upgrades: `disallow-host-probes` exists from 1.34, and the
+  sysctls allowed grow with it. `podSecurityVersion` in `values` pins one;
+  below `v1.34`, enforcing `disallow-host-probes` does nothing.
 
 <details>
 <summary>Under the hood</summary>
 
-**Installed**: chart `kyverno-policies` 3.9.1 (Kyverno 1.19.1) from
+**Installed**: chart `kyverno-policies` 3.10.0 (Kyverno 1.20.0) from
 `oci://ghcr.io/kyverno/charts`, in the `kyverno-policies` namespace, as CEL
 `ValidatingPolicy` objects. An enforced policy becomes a native
 `ValidatingAdmissionPolicy` `vpol-<name>` with its binding.
@@ -105,8 +109,8 @@ kube = {
 **What the socle sets**: the profile's policies, plus its own
 `require-requests` and `disallow-latest-tag`, and `restrict-image-registries`
 when you name registries, which reads `busybox:1.37` as
-`docker.io/busybox:1.37`. The pod-controller autogen is off from the first
-install, which native compilation needs.
+`docker.io/busybox:1.37`. The pod-controller autogen is off, which
+native compilation needs.
 
 **Cloud access**: none.
 

@@ -1,7 +1,7 @@
 # external-secrets's own alert rules: what awesome-prometheus-alerts does
 # not cover for it (it has no External Secrets section), on the metrics it
 # exposes — names read on a live cluster or in its source at the pinned
-# version. Names read on socle-dev (2.11.0).
+# version. Names read on socle-dev (2.11.0), and in its source at v3.0.0.
 # Checked in CI with vmalert -dryRun (.github/scripts/check-rules.sh).
 apiVersion: operator.victoriametrics.com/v1beta1
 kind: VMRule

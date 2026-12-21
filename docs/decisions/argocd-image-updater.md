@@ -58,8 +58,11 @@ for the `git` write-back credentials.
 
 - The same access as the upstream layout, written by the socle and removed
   with the module.
-- ArgoCD's SSH known hosts ConfigMap is not mounted from another namespace:
-  `git` write-back over SSH may fail host-key verification, not measured;
+- ArgoCD's SSH known hosts ConfigMap is not mounted from another namespace.
+  Read in Image Updater v1.5.1, not measured: `git:repocreds` over SSH
+  verifies the host key against the missing file and fails, until the client
+  copies `argocd-ssh-known-hosts-cm` into `argocd-image-updater`;
+  `git:secret:` skips the check unless the Secret says `insecure: "false"`.
   HTTPS and a GitHub App are unaffected.
 - `Application` objects outside `argocd` are not watched.
 
@@ -222,7 +225,7 @@ server exchanges the pod's ServiceAccount token for such a token, valid one
 hour and cached, without saying how much of the hour is left. Image Updater
 has no Google code: an `ext:` credential runs a script, kills it after 10
 seconds, splits its output on the first `:`, and runs it again once
-`credsexpire` has passed or at once after a 401 or 403. Its v1.3.0 image is
+`credsexpire` has passed or at once after a 401 or 403. Its v1.5.1 image is
 Alpine with busybox `wget` and `sed`, and neither `curl` nor `gcloud`. It
 matches an image's host exactly before any longer prefix, and registers an
 anonymous entry for a host no entry covers, which then wins over an entry
@@ -257,4 +260,4 @@ Application from 6.9.0 to 6.9.4; the GKE e2e
 (`argocd-image-updater-module-gke`), binding and its propagation included,
 passed in 70 s.
 
-**Sources.** [Artifact Registry access control](https://docs.cloud.google.com/artifact-registry/docs/access-control); [Artifact Registry Docker authentication](https://docs.cloud.google.com/artifact-registry/docs/docker/authentication); [IAM conditions attribute reference](https://docs.cloud.google.com/iam/docs/conditions-attribute-reference); [Resource attributes for IAM conditions](https://docs.cloud.google.com/iam/docs/conditions-resource-attributes); [Set limits on granting roles](https://docs.cloud.google.com/iam/docs/setting-limits-on-granting-roles); [Identity federation: products and limitations](https://docs.cloud.google.com/iam/docs/federated-identity-supported-services); [About Workload Identity Federation for GKE](https://docs.cloud.google.com/kubernetes-engine/docs/concepts/workload-identity); `registry-scanner/pkg/image/credentials.go`, `registry-scanner/pkg/registry/endpoints.go` and `registry.go`, and the `Dockerfile`, in Image Updater v1.3.0; the GKE Autopilot sandbox run of 2026-10-16.
+**Sources.** [Artifact Registry access control](https://docs.cloud.google.com/artifact-registry/docs/access-control); [Artifact Registry Docker authentication](https://docs.cloud.google.com/artifact-registry/docs/docker/authentication); [IAM conditions attribute reference](https://docs.cloud.google.com/iam/docs/conditions-attribute-reference); [Resource attributes for IAM conditions](https://docs.cloud.google.com/iam/docs/conditions-resource-attributes); [Set limits on granting roles](https://docs.cloud.google.com/iam/docs/setting-limits-on-granting-roles); [Identity federation: products and limitations](https://docs.cloud.google.com/iam/docs/federated-identity-supported-services); [About Workload Identity Federation for GKE](https://docs.cloud.google.com/kubernetes-engine/docs/concepts/workload-identity); `registry-scanner/pkg/image/credentials.go`, `registry-scanner/pkg/registry/endpoints.go` and `registry.go`, and the `Dockerfile`, in Image Updater v1.5.1; the GKE Autopilot sandbox run of 2026-10-16.

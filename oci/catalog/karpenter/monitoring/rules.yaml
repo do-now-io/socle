@@ -1,6 +1,6 @@
 # karpenter's own alert rules: awesome-prometheus-alerts has no Karpenter
-# section. On the metrics Karpenter 1.15.0 exposes, names from its reference
-# (website/content/en/preview/reference/metrics.md at v1.15.0).
+# section. On the metrics Karpenter 1.15.5 exposes, names from its reference
+# (website/content/en/preview/reference/metrics.md at v1.15.5).
 # Checked in CI with vmalert -dryRun (.github/scripts/check-rules.sh).
 apiVersion: operator.victoriametrics.com/v1beta1
 kind: VMRule

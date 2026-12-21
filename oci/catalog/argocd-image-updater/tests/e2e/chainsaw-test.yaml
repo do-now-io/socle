@@ -383,7 +383,9 @@ spec:
     # in argocd beside the Application, allowing the from_tag series under
     # semver; the default argocd write-back. The controller lists the
     # registry's tags, picks to_tag, overrides the Application's parameter;
-    # ArgoCD rolls the Deployment. Nothing written to any repository.
+    # ArgoCD rolls the Deployment. Nothing written to any repository. The
+    # target names the tag alone, as the module's page has it for the socle's
+    # charts: no image.name parameter beside it, a key their schema refuses.
     - name: an ImageUpdater moves the Application to the newest allowed tag, and its Deployment rolls
       try:
         - apply:
@@ -404,7 +406,6 @@ spec:
                           allowTags: regexp:^6\.9\.[0-9]+$
                         manifestTargets:
                           helm:
-                            name: image.repository
                             tag: image.tag
         - assert:
             resource:
@@ -427,6 +428,7 @@ spec:
                   helm:
                     (parameters[?name == 'image.tag'] || `[]`):
                       - value: ($values.to_tag)
+                    (length(parameters[?name == 'image.name'] || `[]`)): 0
         - assert:
             resource:
               apiVersion: apps/v1

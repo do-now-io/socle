@@ -42,7 +42,7 @@ kube = {
   otel_agent = {
     enabled = true # on by default; runs while monitoring's logs are on
 
-    # Any value of the opentelemetry-collector chart 0.176.0; yours win over the socle's.
+    # Any value of the opentelemetry-collector chart 0.185.0; yours win over the socle's.
     values = {
       tolerations = [{ operator = "Exists" }]
       resources   = { limits = { memory = "1Gi" } }
@@ -75,6 +75,8 @@ kube = {
   `socle-node-agent` PriorityClass, so on a full node it preempts an
   ordinary pod rather than stay `Pending`, and mounts `/var/log/pods` alone,
   read-only: the only `hostPath` Autopilot admits.
+- **A log's image tag is `container.image.tags`**, a list VictoriaLogs stores
+  as text: `["1.2.3"]`. `container.id` names the container that wrote it.
 - **Its health is watched** by otel-gateway's collector rules, once
   monitoring's alerting is on ([every rule](../reference/alert-rules.md)).
 - **Upgrades**: write the current component names (`otlp_http`,
@@ -83,7 +85,7 @@ kube = {
 <details>
 <summary>Under the hood</summary>
 
-**Installed**: chart `opentelemetry-collector` 0.176.0 (collector 0.162.0,
+**Installed**: chart `opentelemetry-collector` 0.185.0 (collector 0.167.0,
 `otelcol-k8s`) from `oci://ghcr.io/open-telemetry/opentelemetry-helm-charts`,
 in `daemonset` mode, in the `otel-agent` namespace. It receives nothing: no
 port, no `hostPort`.

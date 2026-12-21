@@ -153,7 +153,7 @@ def walk(objs):
             if o.get("kind") == "ResourceSet":
                 yield from walk(o.get("spec", {}).get("resources"))
 # The VictoriaMetrics operator's kinds whose pods it builds from the custom
-# resource (operator v0.75.0, the monitoring module's chart): the main
+# resource (operator v0.76.0, the monitoring module's chart): the main
 # container's name, and whether a config-reloader sidecar runs beside it.
 VM = {"VMSingle": ("vmsingle", False), "VMAgent": ("vmagent", True),
       "VMAlert": ("vmalert", True), "VMAlertmanager": ("alertmanager", True),

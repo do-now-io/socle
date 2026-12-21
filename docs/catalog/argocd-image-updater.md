@@ -157,6 +157,11 @@ kube = {
 
   `latest` cannot be followed this way: the charts refuse it, with a digest
   too.
+- **`git` write-back over SSH** checks the host's key with
+  `git:repocreds`, against a ConfigMap `argocd-ssh-known-hosts-cm` in
+  `argocd-image-updater`, which the socle does not create: copy the one in
+  `argocd`. `git:secret:<name>` skips the check, unless the Secret says
+  `insecure: "false"`.
 - **Overrides outlive the module.** Turned off, an `Application` stays on its
   last override, whatever Git says, until you remove it:
   `argocd app unset crm-api-uat1 --parameter image.tag`.

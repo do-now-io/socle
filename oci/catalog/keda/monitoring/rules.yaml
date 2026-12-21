@@ -1,7 +1,7 @@
 # keda's own alert rules: what awesome-prometheus-alerts does not cover for
 # it (it has no KEDA section), on the metrics it exposes — names read on a
 # live cluster or in its source at the pinned version. Names from
-# pkg/metricscollector/prommetrics.go at v2.21.0; the first rule is the
+# pkg/metricscollector/prommetrics.go at v2.21.2; the first rule is the
 # chart's own example (prometheus.operator.prometheusRules), on the metric's
 # current name.
 # Checked in CI with vmalert -dryRun (.github/scripts/check-rules.sh).

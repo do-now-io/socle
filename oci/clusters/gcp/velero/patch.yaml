@@ -158,13 +158,14 @@
           # Autopilot refuses the node-agent's hostPath (Warden): never one
           # here, whatever node_agent says — the plan refuses it on gcp.
           deployNodeAgent: false
-          # Pinned with the chart: 1.14.x is the line for Velero 1.18. It
+          # Pinned with the chart: 1.14.x is the line for Velero 1.18; 1.15.x
+          # waits for Velero 1.19 (the plugin's compatibility table). It
           # copies one binary into the plugins emptyDir, which the server's
           # own request covers; asked nothing, Autopilot would reserve
           # 500m / 2Gi / 1Gi for the pod's whole life.
           initContainers:
             - name: velero-plugin-for-gcp
-              image: docker.io/velero/velero-plugin-for-gcp:v1.14.4
+              image: docker.io/velero/velero-plugin-for-gcp:v1.14.5
               imagePullPolicy: IfNotPresent
               resources:
                 requests:
@@ -188,7 +189,7 @@
                 config:
                   # Required, and a placeholder on purpose. With the
                   # metadata server's credentials, velero-plugin-for-gcp
-                  # v1.14.4 refuses to start without a serviceAccount
+                  # v1.14.5 refuses to start without a serviceAccount
                   # (object_store.go, initFromComputeEngine), and uses it
                   # for one thing: signing download URLs through IAM
                   # signBlob, as that Google service account. The socle

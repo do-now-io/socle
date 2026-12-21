@@ -84,7 +84,7 @@
       # prefix is the host, as aws's: Image Updater takes an exact host match
       # before any longer prefix, and registers an anonymous host entry for an
       # image no entry matches, which would then win over a path prefix
-      # (registry-scanner/pkg/registry/endpoints.go, v1.3.0).
+      # (registry-scanner/pkg/registry/endpoints.go, v1.5.1).
       << $locations := list ->>
       << range $m.repositories ->>
       << $locations = append $locations (first (splitList "/" .)) ->>
@@ -119,12 +119,12 @@
           # with the federated token the GKE metadata server exchanges for the
           # pod's ServiceAccount token: no key, no gcloud. The image is Alpine
           # with neither curl nor gcloud; busybox's wget and sed are there
-          # (quay.io/argoprojlabs/argocd-image-updater:v1.3.0). The token lives
+          # (quay.io/argoprojlabs/argocd-image-updater:v1.5.1). The token lives
           # one hour and the metadata server hands out a cached one whose
           # remaining life the script does not read, so the entries re-run it
           # every 5 minutes; a 401 or 403 before then clears the cached
           # credential and runs it again (registry-scanner/pkg/registry/registry.go,
-          # v1.3.0). Image Updater kills it after 10 seconds.
+          # v1.5.1). Image Updater kills it after 10 seconds.
           authScripts:
             enabled: true
             scripts:

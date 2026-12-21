@@ -101,7 +101,7 @@ kube = {
       ami               = "al2023@latest"
     }
 
-    # Any value of the karpenter chart 1.15.0; yours win over the socle's.
+    # Any value of the karpenter chart 1.15.5; yours win over the socle's.
     values = {
       logLevel = "debug"
       settings = { featureGates = { spotToSpotConsolidation = true } }
@@ -163,7 +163,7 @@ kube = {
 <details>
 <summary>Under the hood</summary>
 
-**Installed**: chart `karpenter` 1.15.0 from `oci://public.ecr.aws/karpenter`,
+**Installed**: chart `karpenter` 1.15.5 from `oci://public.ecr.aws/karpenter`,
 in `karpenter` (Pod Security `restricted`): the controller, two replicas,
 never on a node Karpenter manages, preferably one per bootstrap node and zone;
 its CRDs (`NodePool`, `NodeClaim`, `EC2NodeClass`, `NodeOverlay`,
@@ -204,7 +204,7 @@ change to a pool reaches its NodePool only while its EC2NodeClass is Ready.
 
 **Cloud access**: the role `<cluster>-karpenter`, under `/socle/<cluster>/`
 with the foundations' boundary, holds AWS's own controller policy for
-Karpenter 1.15.0, minus the instance-profile writes and the zonal-shift read:
+Karpenter 1.15.5, minus the instance-profile writes and the zonal-shift read:
 EC2 launches, tags and terminations only on what carries this cluster's tag
 and a NodePool's; `iam:PassRole` on `<cluster>-bootstrap-node`, to EC2 only;
 reads of instance profiles, AMIs, prices, subnets; its own queue. The

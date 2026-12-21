@@ -1,7 +1,7 @@
 # reloader's own alert rules: what awesome-prometheus-alerts does not cover
 # for it (it has no Reloader section), on the metrics it exposes — names
 # read on a live cluster or in its source at the pinned version. Names read
-# on socle-dev (v1.4.22).
+# on socle-dev (v1.4.22), and in its source at v1.4.25.
 # Checked in CI with vmalert -dryRun (.github/scripts/check-rules.sh).
 apiVersion: operator.victoriametrics.com/v1beta1
 kind: VMRule

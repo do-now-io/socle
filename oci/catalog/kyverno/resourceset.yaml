@@ -60,7 +60,7 @@ spec:
             mediaType: application/vnd.cncf.helm.chart.content.v1.tar+gzip
             operation: copy
           ref:
-            tag: 3.9.1  # appVersion v1.19.1
+            tag: 3.10.0  # appVersion v1.20.0
         ---
         # The socle's own chart values, as a document rather than the HelmRelease's
         # spec.values: helm-controller merges valuesFrom in order and then
@@ -130,8 +130,17 @@ spec:
             # TTL cleanup turns it on in values (docs/catalog/kyverno.md).
             cleanupController:
               enabled: false
-            # The upgrade hook (CRD migration) and the uninstall hooks (webhook
-            # removal, scale to zero): the chart's cpu and memory, and disk.
+            # The chart's hooks: the check for legacy kyverno.io policies before
+            # an install or an upgrade, the CRD migration after an upgrade, the
+            # webhook removal and scale to zero at uninstall. The chart's cpu
+            # and memory, and disk.
+            upgrade:
+              legacyPolicyCheck:
+                podResources:
+                  requests:
+                    cpu: 10m
+                    memory: 64Mi
+                    ephemeral-storage: 32Mi
             crds:
               migration:
                 podResources:
@@ -155,6 +164,16 @@ spec:
                   cpu: 50m
                   memory: 64Mi
                   ephemeral-storage: 64Mi
+            # Off, against the chart's default: a webhook on every kind of every
+            # namespace, failurePolicy Fail, which the namespaceSelector below
+            # does not reach. It guards the labels of what a GeneratingPolicy
+            # generates, and the socle ships none. GKE Autopilot refuses a
+            # webhook whose wildcard covers nodes, and this one shares its
+            # configuration with the policies' (docs/decisions/kyverno.md,
+            # KYVERNO-05).
+            features:
+              protectGenerationLabels:
+                enabled: false
             config:
               # Namespaces no webhook of Kyverno's ever sees: the control plane's
               # own and Flux's, so that no policy, however it is set, can stand

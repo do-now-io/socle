@@ -1,4 +1,4 @@
-# From https://raw.githubusercontent.com/aws/karpenter-provider-aws/v1.15.0/website/content/en/preview/getting-started/getting-started-with-karpenter/karpenter-capacity-dashboard.json, as it is: written by .github/scripts/upstream-monitoring.sh,
+# From https://raw.githubusercontent.com/aws/karpenter-provider-aws/v1.15.5/website/content/en/preview/getting-started/getting-started-with-karpenter/karpenter-capacity-dashboard.json, as it is: written by .github/scripts/upstream-monitoring.sh,
 # checked against the source in CI. Do not edit; bump the source.
 apiVersion: v1
 kind: ConfigMap

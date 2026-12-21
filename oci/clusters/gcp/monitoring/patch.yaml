@@ -64,20 +64,6 @@
                     enabled: false
                   cluster:node_cpu:ratio_rate5m:
                     enabled: false
-          # And kube-prometheus' dashboards drawn from node-exporter alone,
-          # which would stay empty: the nodes' USE method, and the per-OS ones.
-          defaultDashboards:
-            dashboards:
-              nodes:
-                enabled: false
-              node-rsrc-use:
-                enabled: false
-              node-cluster-rsrc-use:
-                enabled: false
-              nodes-aix:
-                enabled: false
-              nodes-darwin:
-                enabled: false
 - op: add
   path: /spec/steps/-
   value:

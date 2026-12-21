@@ -34,7 +34,9 @@
       # off — ~25 writes a second, forever, each one a billed line of the
       # EKS audit log (#80, crossplane/crossplane#7769). Pointed at, it is
       # used and never owned. Crossplane's RBAC manager binds the providers'
-      # permissions to whatever ServiceAccount their Deployment runs as.
+      # permissions to whatever ServiceAccount their Deployment runs as, for
+      # a Deployment in Crossplane's own namespace that the provider's
+      # revision controls (crossplane/crossplane#8055), as these are.
       apiVersion: v1
       kind: ServiceAccount
       metadata:
@@ -82,7 +84,7 @@
         annotations:
           fluxcd.controlplane.io/reconcile: << if inputs.modules.crossplane.enabled >>enabled<< else >>disabled<< end >>
       spec:
-        package: xpkg.crossplane.io/crossplane-contrib/provider-family-aws:v2.9.0
+        package: xpkg.crossplane.io/crossplane-contrib/provider-family-aws:v2.10.0
         runtimeConfigRef:
           name: provider-aws
       ---
@@ -93,7 +95,7 @@
         annotations:
           fluxcd.controlplane.io/reconcile: << if inputs.modules.crossplane.enabled >>enabled<< else >>disabled<< end >>
       spec:
-        package: xpkg.crossplane.io/crossplane-contrib/provider-aws-iam:v2.9.0
+        package: xpkg.crossplane.io/crossplane-contrib/provider-aws-iam:v2.10.0
         runtimeConfigRef:
           name: provider-aws
       ---
@@ -104,7 +106,7 @@
         annotations:
           fluxcd.controlplane.io/reconcile: << if inputs.modules.crossplane.enabled >>enabled<< else >>disabled<< end >>
       spec:
-        package: xpkg.crossplane.io/crossplane-contrib/provider-aws-eks:v2.9.0
+        package: xpkg.crossplane.io/crossplane-contrib/provider-aws-eks:v2.10.0
         runtimeConfigRef:
           name: provider-aws
       ---
@@ -119,7 +121,7 @@
         annotations:
           fluxcd.controlplane.io/reconcile: << if inputs.modules.crossplane.enabled >>enabled<< else >>disabled<< end >>
       spec:
-        package: xpkg.crossplane.io/crossplane-contrib/provider-aws-s3:v2.9.0
+        package: xpkg.crossplane.io/crossplane-contrib/provider-aws-s3:v2.10.0
         runtimeConfigRef:
           name: provider-aws
       ---
@@ -135,7 +137,7 @@
         annotations:
           fluxcd.controlplane.io/reconcile: << if inputs.modules.crossplane.enabled >>enabled<< else >>disabled<< end >>
       spec:
-        package: xpkg.crossplane.io/crossplane-contrib/provider-aws-sqs:v2.9.0
+        package: xpkg.crossplane.io/crossplane-contrib/provider-aws-sqs:v2.10.0
         runtimeConfigRef:
           name: provider-aws
       ---
@@ -146,7 +148,7 @@
         annotations:
           fluxcd.controlplane.io/reconcile: << if inputs.modules.crossplane.enabled >>enabled<< else >>disabled<< end >>
       spec:
-        package: xpkg.crossplane.io/crossplane-contrib/provider-aws-cloudwatchevents:v2.9.0
+        package: xpkg.crossplane.io/crossplane-contrib/provider-aws-cloudwatchevents:v2.10.0
         runtimeConfigRef:
           name: provider-aws
 - op: add

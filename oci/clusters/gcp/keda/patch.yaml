@@ -25,7 +25,7 @@
       # on the operator's principal, no Google service account. KEDA's
       # gcp-pubsub scaler asks Cloud Monitoring for the subscription's
       # pubsub.googleapis.com/subscription/num_undelivered_messages
-      # (QueryTimeSeries, pkg/scalers/gcp/gcp_stackdriver_client.go, v2.21.0)
+      # (QueryTimeSeries, pkg/scalers/gcp/gcp_stackdriver_client.go, v2.21.2)
       # and never calls Pub/Sub: monitoring.viewer is the whole of it, the
       # narrowest predefined role holding monitoring.timeSeries.list. Project
       # level, because the subscriptions are named in the client's
